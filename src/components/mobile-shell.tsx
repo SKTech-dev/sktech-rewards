@@ -162,6 +162,13 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
                         <Share2 className="h-3.5 w-3.5" />
                         <span>{t.auth.inviteFriends}</span>
                       </Link>
+                      <Link
+                        href="/profile"
+                        className="w-full h-8 px-3 rounded-lg border border-[#2A2A2A] bg-black text-white text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#1E1E1E] transition-colors"
+                      >
+                        <User className="h-3.5 w-3.5" />
+                        <span>{t.auth.viewProfile}</span>
+                      </Link>
                       <Button
                         type="button"
                         variant="outline"

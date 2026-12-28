@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { signIn, signOut, useSession } from "next-auth/react";
-import { LogOut, Share2, User } from "lucide-react";
+import { History, LogOut, Share2, User } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -15,10 +16,60 @@ import {
 import { maskReferralCode } from "@/lib/referral";
 import { cn } from "@/lib/utils";
 
+interface TransactionRow {
+  id: string;
+  source: "task" | "referral" | "game" | "redeem" | "admin";
+  amount: number;
+  labelEn: string;
+  labelSi: string;
+  createdAt: string;
+}
+
+function formatDateTime(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat("en-LK", {
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date(iso));
+  } catch {
+    return iso.slice(0, 10);
+  }
+}
+
 export default function ProfilePage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { data: session, status } = useSession();
   const user = session?.user;
+
+  const [transactions, setTransactions] = useState<TransactionRow[]>([]);
+  const [loadingHistory, setLoadingHistory] = useState(false);
+
+  useEffect(() => {
+    if (status !== "authenticated") {
+      setTransactions([]);
+      return;
+    }
+
+    let active = true;
+    setLoadingHistory(true);
+    fetch("/api/wallet/transactions", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.transactions)) {
+          setTransactions(data.transactions);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingHistory(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [status]);
 
   if (status === "loading") {
     return (
@@ -42,7 +93,7 @@ export default function ProfilePage() {
             type="button"
             variant="default"
             className="w-full"
-            onClick={() => signIn("google", { callbackUrl: "/" })}
+            onClick={() => signIn("google", { callbackUrl: "/profile" })}
           >
             {t.auth.continueWithGoogle}
           </Button>
@@ -106,6 +157,54 @@ export default function ProfilePage() {
             <LogOut className="h-4 w-4" />
             <span>{t.auth.signOut}</span>
           </Button>
+        </CardContent>
+      </Card>
+
+      {/* Personal Transaction History (UC-12) */}
+      <Card>
+        <CardHeader className="pb-3">
+          <div className="flex items-center gap-2">
+            <History className="h-4 w-4 text-neutral-400" />
+            <CardTitle className="text-sm">{t.auth.historyTitle}</CardTitle>
+          </div>
+          <CardDescription>{t.auth.historySubtitle}</CardDescription>
+        </CardHeader>
+        <CardContent className="pt-0">
+          {loadingHistory ? (
+            <p className="text-xs text-neutral-500 py-2">{t.auth.loading}</p>
+          ) : transactions.length === 0 ? (
+            <p className="text-xs text-neutral-400 leading-relaxed py-2">
+              {t.auth.noTransactions}
+            </p>
+          ) : (
+            <div className="divide-y divide-[#2A2A2A] border-t border-[#2A2A2A]">
+              {transactions.map((tx) => {
+                const isCredit = tx.amount >= 0;
+                const label = lang === "si" ? tx.labelSi : tx.labelEn;
+                return (
+                  <div
+                    key={tx.id}
+                    className="py-3 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0 space-y-0.5">
+                      <p className="text-sm text-white truncate">{label}</p>
+                      <p className="text-[11px] text-neutral-500">
+                        {formatDateTime(tx.createdAt)}
+                      </p>
+                    </div>
+                    <span
+                      className={cn(
+                        "text-sm font-semibold tabular-nums shrink-0",
+                        isCredit ? "text-[#10B981]" : "text-[#EF4444]"
+                      )}
+                    >
+                      {isCredit ? `+${tx.amount}` : tx.amount}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
