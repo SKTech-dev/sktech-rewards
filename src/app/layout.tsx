@@ -4,8 +4,8 @@ import {
   Playfair_Display,
   Plus_Jakarta_Sans,
 } from "next/font/google";
-import { LanguageProvider } from "@/components/language-provider";
 import { MobileShell } from "@/components/mobile-shell";
+import { Providers } from "@/components/providers";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -57,9 +57,9 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${playfairDisplay.variable} ${notoSansSinhala.variable} h-full bg-black`}
     >
       <body className="min-h-full bg-black text-white antialiased">
-        <LanguageProvider>
+        <Providers>
           <MobileShell>{children}</MobileShell>
-        </LanguageProvider>
+        </Providers>
       </body>
     </html>
   );

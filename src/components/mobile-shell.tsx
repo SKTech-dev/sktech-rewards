@@ -1,14 +1,45 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CheckSquare, Gift, Home, Trophy, User } from "lucide-react";
+import { signIn, signOut, useSession } from "next-auth/react";
+import {
+  CheckSquare,
+  Gift,
+  Home,
+  LogOut,
+  Share2,
+  Trophy,
+  User,
+} from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
+import { Button } from "@/components/ui/button";
+import { maskReferralCode } from "@/lib/referral";
 import { cn } from "@/lib/utils";
 
 export function MobileShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { lang, toggleLang, t } = useLanguage();
+  const { data: session, status } = useSession();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleOutsideClick);
+    }
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [menuOpen]);
 
   const navItems = [
     { href: "/", label: t.nav.home, icon: Home },
@@ -16,6 +47,8 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
     { href: "/rewards", label: t.nav.rewards, icon: Gift },
     { href: "/leaders", label: t.nav.leaders, icon: Trophy },
   ];
+
+  const user = session?.user;
 
   return (
     <div className="min-h-screen w-full bg-black text-white">
@@ -35,7 +68,7 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" ref={menuRef}>
             <button
               type="button"
               onClick={toggleLang}
@@ -61,11 +94,109 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
 
             <button
               type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={t.header.profileLabel}
-              className="h-8 w-8 rounded-full border border-[#2A2A2A] bg-[#141414] text-white flex items-center justify-center hover:bg-[#1E1E1E] transition-colors cursor-pointer"
+              aria-expanded={menuOpen}
+              className="h-8 w-8 rounded-full border border-[#2A2A2A] bg-[#141414] text-white flex items-center justify-center overflow-hidden hover:bg-[#1E1E1E] transition-colors cursor-pointer"
             >
-              <User className="h-4 w-4" strokeWidth={1.75} />
+              {user?.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={user.image}
+                  alt={user.name ?? "Profile"}
+                  className="h-full w-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <User className="h-4 w-4" strokeWidth={1.75} />
+              )}
             </button>
+
+            {/* Profile Dropdown Sheet */}
+            {menuOpen && (
+              <div className="absolute right-4 top-13 w-72 rounded-xl border border-[#2A2A2A] bg-[#141414] p-4 z-40">
+                {status === "loading" ? (
+                  <p className="text-xs text-neutral-400 py-2">
+                    {t.auth.loading}
+                  </p>
+                ) : user ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-10 rounded-full border border-[#2A2A2A] bg-black overflow-hidden flex items-center justify-center shrink-0">
+                        {user.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={user.image}
+                            alt={user.name ?? "User"}
+                            className="h-full w-full object-cover"
+                            referrerPolicy="no-referrer"
+                          />
+                        ) : (
+                          <User className="h-5 w-5 text-white" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-white truncate">
+                          {user.name ?? "SKTech Member"}
+                        </p>
+                        <p className="text-xs text-neutral-400 truncate">
+                          {user.email}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="rounded-lg border border-[#2A2A2A] bg-black px-3 py-2 flex items-center justify-between">
+                      <span className="text-[11px] uppercase tracking-wider text-neutral-400">
+                        {t.auth.referralCodeLabel}
+                      </span>
+                      <span className="text-xs font-mono font-medium text-white">
+                        {maskReferralCode(user.referralCode)}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2 pt-1">
+                      <Link
+                        href="/invite"
+                        className="w-full h-9 px-3 rounded-lg bg-white text-black text-xs font-medium flex items-center justify-center gap-2 hover:bg-neutral-200 transition-colors"
+                      >
+                        <Share2 className="h-3.5 w-3.5" />
+                        <span>{t.auth.inviteFriends}</span>
+                      </Link>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="w-full"
+                        onClick={() => signOut({ callbackUrl: "/" })}
+                      >
+                        <LogOut className="h-3.5 w-3.5" />
+                        <span>{t.auth.signOut}</span>
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="space-y-1">
+                      <p className="text-sm font-semibold text-white">
+                        {t.auth.signedOutTitle}
+                      </p>
+                      <p className="text-xs text-neutral-400 leading-relaxed">
+                        {t.auth.signedOutDesc}
+                      </p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="default"
+                      size="default"
+                      className="w-full"
+                      onClick={() => signIn("google")}
+                    >
+                      {t.auth.continueWithGoogle}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </header>
 

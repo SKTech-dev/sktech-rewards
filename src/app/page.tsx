@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Coins } from "lucide-react";
+import { ArrowRight, CheckCircle2, Coins, Share2 } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -80,7 +80,24 @@ export default function HomePage() {
         </CardContent>
       </Card>
 
-      {/* Sprint 1 Status Card */}
+      {/* Invite Friends Card */}
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base">{t.home.inviteTitle}</CardTitle>
+          <CardDescription>{t.home.inviteDesc}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Link
+            href="/invite"
+            className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+          >
+            <Share2 className="h-4 w-4" />
+            <span>{t.home.inviteCta}</span>
+          </Link>
+        </CardContent>
+      </Card>
+
+      {/* Sprint Status Card */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between gap-2">

@@ -12,6 +12,17 @@ export const translations = {
       profileLabel: "Profile",
       switchLang: "Switch to Sinhala",
     },
+    auth: {
+      continueWithGoogle: "Continue with Google",
+      signOut: "Sign Out",
+      signedOutTitle: "Sign in to SKTech",
+      signedOutDesc:
+        "Connect your Google account to create your coin wallet and track rewards.",
+      referralCodeLabel: "Referral Code",
+      inviteFriends: "Invite Friends",
+      viewProfile: "Account",
+      loading: "Loading...",
+    },
     home: {
       eyebrow: "S.K.Tech Rewards Hub",
       balanceLabel: "Available Balance",
@@ -20,10 +31,30 @@ export const translations = {
       tierProgressMeta: "0 / 500 coins",
       startEarning: "Explore Tasks",
       viewRewards: "Browse Rewards",
+      inviteTitle: "Invite Friends",
+      inviteDesc: "Share your personal link or QR code to grow the S.K.Tech community.",
+      inviteCta: "Open Invite Hub",
       comingSoonTitle: "Foundation Ready",
       comingSoonDesc:
-        "Authentication, live wallet ledger, and task verification will connect in the next sprint.",
-      verifiedBadge: "Standard PostgreSQL Ready",
+        "Google sign-in, auto wallet creation, and referral tracking are active. Live task verification connects next.",
+      verifiedBadge: "Auth & Wallet Ready",
+    },
+    invite: {
+      title: "Invite Friends",
+      subtitle: "Share your link or QR code. Friends who join through you appear below.",
+      signInPrompt: "Sign in with Google to get your personal invite link and QR code.",
+      linkLabel: "Your Invite Link",
+      copy: "Copy",
+      copied: "Copied",
+      qrLabel: "Scan to Join",
+      shareWhatsApp: "Share on WhatsApp",
+      whatsappMessage:
+        "Join SKTech Rewards and earn coins with S.K.Tech Sri Lanka! Use my invite link:",
+      friendsTitle: "Referred Friends",
+      friendsCount: "total",
+      noFriends: "No referred friends yet. Share your link to get started.",
+      statusPending: "Pending",
+      statusVerified: "Verified",
     },
     tasks: {
       title: "Earn Coins",
@@ -53,7 +84,8 @@ export const translations = {
       title: "Leaderboard",
       subtitle: "Top S.K.Tech community earners ranked by verified coin balance.",
       badge: "Live Rankings Soon",
-      emptyNote: "Rankings will populate automatically once member accounts and task verification go live.",
+      emptyNote:
+        "Rankings will populate automatically once member accounts and task verification go live.",
       sampleRows: [
         { rank: 1, name: "Top Earner Slot", coins: 0 },
         { rank: 2, name: "Runner-Up Slot", coins: 0 },
@@ -72,6 +104,17 @@ export const translations = {
       profileLabel: "ගිණුම",
       switchLang: "Switch to English",
     },
+    auth: {
+      continueWithGoogle: "Google සමඟ පිවිසෙන්න",
+      signOut: "ඉවත් වන්න",
+      signedOutTitle: "SKTech වෙත පිවිසෙන්න",
+      signedOutDesc:
+        "ඔබේ කාසි පසුම්බිය සාදා ත්‍යාග ලබා ගැනීමට Google ගිණුම සම්බන්ධ කරන්න.",
+      referralCodeLabel: "ආරාධනා කේතය",
+      inviteFriends: "මිතුරන්ට ආරාධනා කරන්න",
+      viewProfile: "ගිණුම",
+      loading: "පූරණය වෙමින්...",
+    },
     home: {
       eyebrow: "S.K.Tech ත්‍යාග මධ්‍යස්ථානය",
       balanceLabel: "පවතින ශේෂය",
@@ -80,10 +123,30 @@ export const translations = {
       tierProgressMeta: "කාසි 0 / 500",
       startEarning: "කාර්යයන් බලන්න",
       viewRewards: "ත්‍යාග බලන්න",
-      comingSoonTitle: "මූලික පද්ධතිය සූදානම්",
+      inviteTitle: "මිතුරන්ට ආරාධනා කරන්න",
+      inviteDesc: "ඔබේ පුද්ගලික ලින්ක් එක හෝ QR කේතය බෙදාගෙන මිතුරන් එක් කරගන්න.",
+      inviteCta: "ආරාධනා පිටුව",
+      comingSoonTitle: "පද්ධතිය සූදානම්",
       comingSoonDesc:
-        "ගිණුම් පිවිසුම, සජීවී පසුම්බි ශේෂය සහ කාර්ය සත්‍යාපනය ඊළඟ අදියරේදී එක් කෙරේ.",
-      verifiedBadge: "PostgreSQL සූදානම්",
+        "Google පිවිසුම, ස්වයංක්‍රීය පසුම්බිය සහ ආරාධනා ක්‍රමය සක්‍රීයයි. කාර්ය සත්‍යාපනය ඊළඟ අදියරේදී එක් කෙරේ.",
+      verifiedBadge: "පිවිසුම සහ පසුම්බිය සූදානම්",
+    },
+    invite: {
+      title: "මිතුරන්ට ආරාධනා කරන්න",
+      subtitle: "ඔබේ ලින්ක් එක හෝ QR කේතය බෙදාගන්න. එක්වන මිතුරන් පහතින් දිස්වේ.",
+      signInPrompt: "ඔබේ පුද්ගලික ආරාධනා ලින්ක් එක සහ QR කේතය ලබා ගැනීමට Google සමඟ පිවිසෙන්න.",
+      linkLabel: "ඔබේ ආරාධනා ලින්ක් එක",
+      copy: "පිටපත්",
+      copied: "පිටපත් විය",
+      qrLabel: "එක්වීමට Scan කරන්න",
+      shareWhatsApp: "WhatsApp හරහා බෙදාගන්න",
+      whatsappMessage:
+        "S.K.Tech Rewards හා එක්වී කාසි උපයන්න! මගේ ආරාධනා ලින්ක් එක භාවිතා කරන්න:",
+      friendsTitle: "ආරාධිත මිතුරන්",
+      friendsCount: "දෙනෙක්",
+      noFriends: "තවම ආරාධිත මිතුරන් නොමැත. ආරම්භ කිරීමට ඔබේ ලින්ක් එක බෙදාගන්න.",
+      statusPending: "පොරොත්තු",
+      statusVerified: "තහවුරුයි",
     },
     tasks: {
       title: "කාසි උපයන්න",
@@ -113,7 +176,8 @@ export const translations = {
       title: "ප්‍රමුඛතා ලැයිස්තුව",
       subtitle: "වැඩිම කාසි ප්‍රමාණයක් උපයාගත් S.K.Tech ප්‍රජා සාමාජිකයන්.",
       badge: "සජීවී ලැයිස්තුව ළඟදීම",
-      emptyNote: "සාමාජික ගිණුම් සහ කාර්ය සත්‍යාපනය සක්‍රීය වූ පසු ප්‍රමුඛතා ලැයිස්තුව ස්වයංක්‍රීයව යාවත්කාලීන වේ.",
+      emptyNote:
+        "සාමාජික ගිණුම් සහ කාර්ය සත්‍යාපනය සක්‍රීය වූ පසු ප්‍රමුඛතා ලැයිස්තුව ස්වයංක්‍රීයව යාවත්කාලීන වේ.",
       sampleRows: [
         { rank: 1, name: "පළමු ස්ථානය", coins: 0 },
         { rank: 2, name: "දෙවන ස්ථානය", coins: 0 },
