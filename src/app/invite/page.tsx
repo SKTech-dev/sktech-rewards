@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { signIn, useSession } from "next-auth/react";
 import QRCode from "qrcode";
 import { Check, Copy, MessageCircle, Users } from "lucide-react";
@@ -25,19 +25,19 @@ interface ReferralRow {
 export default function InvitePage() {
   const { t } = useLanguage();
   const { data: session, status } = useSession();
-  const [origin, setOrigin] = useState("");
+  const origin = useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => ""
+  );
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [copied, setCopied] = useState(false);
   const [referralsList, setReferralsList] = useState<ReferralRow[]>([]);
-  const [loadingList, setLoadingList] = useState(false);
+  const [fetchedReferrals, setFetchedReferrals] = useState(false);
 
   const referralCode = session?.user?.referralCode ?? "";
   const inviteUrl =
     origin && referralCode ? `${origin}/?ref=${referralCode}` : "";
-
-  useEffect(() => {
-    setOrigin(window.location.origin);
-  }, []);
 
   useEffect(() => {
     if (!inviteUrl) return;
@@ -64,7 +64,6 @@ export default function InvitePage() {
   useEffect(() => {
     if (status !== "authenticated") return;
     let active = true;
-    setLoadingList(true);
     fetch("/api/referrals")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -74,12 +73,14 @@ export default function InvitePage() {
       })
       .catch(() => {})
       .finally(() => {
-        if (active) setLoadingList(false);
+        if (active) setFetchedReferrals(true);
       });
     return () => {
       active = false;
     };
   }, [status]);
+
+  const loadingList = status === "authenticated" && !fetchedReferrals;
 
   async function handleCopy() {
     if (!inviteUrl) return;

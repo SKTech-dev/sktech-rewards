@@ -22,17 +22,14 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { lang, toggleLang, t } = useLanguage();
   const { data: session, status } = useSession();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpenPath, setMenuOpenPath] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+  const menuOpen = menuOpenPath === pathname;
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setMenuOpen(false);
+        setMenuOpenPath(null);
       }
     }
     if (menuOpen) {
@@ -94,7 +91,9 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
 
             <button
               type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={() =>
+                setMenuOpenPath((prev) => (prev === pathname ? null : pathname))
+              }
               aria-label={t.header.profileLabel}
               aria-expanded={menuOpen}
               className="h-8 w-8 rounded-full border border-[#2A2A2A] bg-[#141414] text-white flex items-center justify-center overflow-hidden hover:bg-[#1E1E1E] transition-colors cursor-pointer"

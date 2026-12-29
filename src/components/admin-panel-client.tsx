@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Minus, Plus, ShieldCheck, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -44,36 +44,37 @@ export function AdminPanelClient() {
   >(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const loadAdminData = useCallback(async () => {
-    setErrorMessage(null);
-    try {
-      const [tasksRes, redemptionsRes] = await Promise.all([
-        fetch("/api/admin/tasks", { cache: "no-store" }),
-        fetch("/api/admin/redemptions", { cache: "no-store" }),
-      ]);
-
-      if (!tasksRes.ok || !redemptionsRes.ok) {
-        setErrorMessage("Unable to load admin data.");
-        return;
-      }
-
-      const [tasksData, redemptionsData] = await Promise.all([
-        tasksRes.json(),
-        redemptionsRes.json(),
-      ]);
-
-      setTasksList(tasksData.tasks ?? []);
-      setRedemptionsList(redemptionsData.redemptions ?? []);
-    } catch {
-      setErrorMessage("Network error while loading admin data.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    loadAdminData();
-  }, [loadAdminData]);
+    let active = true;
+    Promise.all([
+      fetch("/api/admin/tasks", { cache: "no-store" }),
+      fetch("/api/admin/redemptions", { cache: "no-store" }),
+    ])
+      .then(async ([tasksRes, redemptionsRes]) => {
+        if (!active) return;
+        if (!tasksRes.ok || !redemptionsRes.ok) {
+          setErrorMessage("Unable to load admin data.");
+          return;
+        }
+        const [tasksData, redemptionsData] = await Promise.all([
+          tasksRes.json(),
+          redemptionsRes.json(),
+        ]);
+        if (!active) return;
+        setTasksList(tasksData.tasks ?? []);
+        setRedemptionsList(redemptionsData.redemptions ?? []);
+      })
+      .catch(() => {
+        if (active) setErrorMessage("Network error while loading admin data.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function updateLocalTask(id: string, patch: Partial<AdminTask>) {
     setTasksList((prev) =>
