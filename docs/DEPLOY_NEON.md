@@ -44,6 +44,7 @@ Add the following environment variables in your Vercel or Netlify project settin
 | `AUTH_GOOGLE_ID` | Google OAuth 2.0 Web Client ID |
 | `AUTH_GOOGLE_SECRET` | Google OAuth 2.0 Web Client Secret (`GOCSPX-...`) |
 | `ADMIN_EMAIL` | Your exact Google email address that should receive `role = 'admin'` on first sign-in |
+| `AUTH_TRUST_HOST` | Set to `true` on Netlify (`trustHost: true` is also enabled in `src/auth.ts`) |
 | `REFERRAL_BONUS_COINS` | Optional override for dual referral bonus (defaults to `100`) |
 
 ---

@@ -5,6 +5,7 @@ import { provisionGoogleUser } from "@/lib/auth-user";
 import { REFERRAL_COOKIE_NAME } from "@/lib/referral";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
   providers: [Google],
   session: {
     strategy: "jwt",
