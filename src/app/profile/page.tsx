@@ -44,16 +44,14 @@ export default function ProfilePage() {
   const user = session?.user;
 
   const [transactions, setTransactions] = useState<TransactionRow[]>([]);
-  const [loadingHistory, setLoadingHistory] = useState(false);
+  const [fetchedHistory, setFetchedHistory] = useState(false);
 
   useEffect(() => {
     if (status !== "authenticated") {
-      setTransactions([]);
       return;
     }
 
     let active = true;
-    setLoadingHistory(true);
     fetch("/api/wallet/transactions", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -63,13 +61,15 @@ export default function ProfilePage() {
       })
       .catch(() => {})
       .finally(() => {
-        if (active) setLoadingHistory(false);
+        if (active) setFetchedHistory(true);
       });
 
     return () => {
       active = false;
     };
   }, [status]);
+
+  const loadingHistory = status === "authenticated" && !fetchedHistory;
 
   if (status === "loading") {
     return (

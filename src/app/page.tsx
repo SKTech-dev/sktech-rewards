@@ -102,16 +102,14 @@ export default function HomePage() {
   const { t } = useLanguage();
   const { status } = useSession();
   const [summary, setSummary] = useState<WalletSummary | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [fetchedSummary, setFetchedSummary] = useState(false);
 
   useEffect(() => {
     if (status !== "authenticated") {
-      setSummary(null);
       return;
     }
 
     let active = true;
-    setLoading(true);
     fetch("/api/wallet/summary", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -121,13 +119,15 @@ export default function HomePage() {
       })
       .catch(() => {})
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) setFetchedSummary(true);
       });
 
     return () => {
       active = false;
     };
   }, [status]);
+
+  const loading = status === "authenticated" && !fetchedSummary;
 
   if (status === "loading") {
     return (

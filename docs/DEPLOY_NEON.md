@@ -70,3 +70,34 @@ Immediately after deploying and signing in with your `ADMIN_EMAIL` account:
 1. Navigate directly to `https://<your-production-domain>/admin` (not shown in public navigation).
 2. Rotate all 4 seeded sample secret codes away from their defaults (`SKFB50`, `SKYT80`, `SKTT100`, `SKWA40`) to real codes hidden inside your live S.K.Tech Facebook, YouTube, TikTok, and WhatsApp Channel posts.
 3. Click **Save Changes** on each task and verify the live `/tasks` page reflects your updated tasks.
+
+---
+
+## 6. CI/CD & Separate Branch Hosting (`development` vs `main`)
+
+This repository includes full CI/CD support for separate `development` and `main` deployments:
+
+### A. Pull Request Checks (`.github/workflows/ci.yml`)
+- Runs automatically on every PR and push to `development` or `main`.
+- Verifies `npx tsc --noEmit`, `npm run lint`, and `npm run build` before merge.
+- **Never** touches your databases on unmerged PRs.
+
+### B. Automatic Migrations on Host Deploy (`npm run build:deploy`) — Recommended
+Since your hosting platform (Vercel / Netlify) already holds separate `DATABASE_URL` values per branch:
+1. Set your host's **Build Command** to:
+   ```bash
+   npm run build:deploy
+   ```
+2. Configure branch-scoped environment variables in your host dashboard:
+   - **`development` branch** → Neon Development branch `DATABASE_URL`
+   - **`main` branch** → Neon Production `DATABASE_URL`
+3. How `scripts/migrate-on-deploy.mjs` protects your databases:
+   - When deploying `development` or `main`, it automatically runs `npx drizzle-kit migrate` against that branch's `DATABASE_URL` before `next build`.
+   - When deploying any other feature/PR preview branch, it **skips** auto-migration automatically (unless `RUN_DB_MIGRATE=true` is explicitly set) so unmerged PRs cannot alter shared databases.
+
+### C. Optional: GitHub Actions Branch Migrations (`.github/workflows/db-migrate.yml`)
+If you prefer GitHub Actions to run migrations instead of your host build:
+1. In GitHub → **Settings → Environments**, create two environments: `development` and `production`.
+2. Add a `DATABASE_URL` secret to each environment.
+3. Pushing migration changes (`drizzle/**`) to `development` migrates the `development` DB; merging to `main` migrates the `production` DB (with concurrency locks to prevent race conditions).
+
