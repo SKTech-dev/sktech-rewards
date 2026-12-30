@@ -104,27 +104,57 @@ export default function BoardGamesPage() {
         </CardContent>
       </Card>
 
-      {/* Upcoming: Daam (Checkers) */}
-      <Card>
+      {/* Board Game #2: Daam (Live) */}
+      <Card className="border-[#F59E0B]/40">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between gap-2">
-            <div>
-              <CardTitle className="text-base">
-                {isSi ? "දාම් (Daam / Checkers)" : "Daam (Checkers)"}
-              </CardTitle>
-              <p className="text-[11px] text-neutral-400">
-                {isSi
-                  ? "වේගවත් 12×12 / 8×8 දාම් ක්‍රීඩාව"
-                  : "Classic Sri Lankan Checkers · Multi-Jump Captures"}
-              </p>
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-lg border border-[#F59E0B]/40 bg-black flex items-center justify-center">
+                <Crown className="h-4 w-4 text-[#F59E0B]" />
+              </div>
+              <div>
+                <CardTitle className="text-base">
+                  {isSi ? "දාම් (Daam / Checkers)" : "Daam (දාම් / Checkers)"}
+                </CardTitle>
+                <p className="text-[11px] text-neutral-400">
+                  {isSi
+                    ? "8×8 සම්මත · 10×10 පියාඹන රජු · 3-මට්ටම් AI"
+                    : "8×8 Classic · 10×10 Flying King · 3-Level AI"}
+                </p>
+              </div>
             </div>
-            <Badge>{isSi ? "මීළඟට" : "Coming Next"}</Badge>
+            <Badge variant="coin">
+              <Crown className="h-3 w-3" />
+              <span>{isSi ? "සජීවී" : "Live"}</span>
+            </Badge>
           </div>
+          <CardDescription className="pt-2">
+            {isSi
+              ? "බහු-කැපීම් (multi-jump), අනිවාර්ය කැපීම සහ 10×10 පියාඹන රජු සමඟ ශ්‍රී ලාංකික දාම් ක්‍රීඩා කරන්න."
+              : "Multi-jump chains, mandatory captures, and both 8×8 Classic & 10×10 Flying-King Daam."}
+          </CardDescription>
         </CardHeader>
-        <CardContent>
-          <Button variant="outline" size="default" className="w-full" disabled>
-            {isSi ? "මීළඟට එයි" : "Coming Next"}
-          </Button>
+        <CardContent className="flex items-center gap-2">
+          <Link
+            href="/games/daam"
+            className={cn(
+              buttonVariants({ variant: "default", size: "lg" }),
+              "flex-1 font-semibold"
+            )}
+          >
+            <span>{isSi ? "දැන් ක්‍රීඩා කරන්න" : "Play Now"}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/games/daam/rules"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "shrink-0 px-3.5"
+            )}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>{isSi ? "නීති" : "Rules"}</span>
+          </Link>
         </CardContent>
       </Card>
 

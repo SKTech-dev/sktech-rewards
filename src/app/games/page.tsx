@@ -145,13 +145,13 @@ export default function GamesHubPage() {
                 </CardTitle>
                 <p className="text-[11px] text-neutral-400">
                   {isSi
-                    ? "චෙස් · දාම් (ළඟදීම) · ඔළිඳ (ළඟදීම)"
-                    : "Chess · Daam & Olinda (Soon)"}
+                    ? "චෙස් · දාම් · ඔළිඳ (ළඟදීම)"
+                    : "Chess · Daam · Olinda (Soon)"}
                 </p>
               </div>
             </div>
             <Badge variant="coin">
-              {isSi ? "ක්‍රීඩා 1ක්" : "1 Live"}
+              {isSi ? "ක්‍රීඩා 2ක්" : "2 Live"}
             </Badge>
           </div>
           <CardDescription className="pt-2">
