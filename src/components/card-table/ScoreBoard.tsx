@@ -59,7 +59,7 @@ export function ScoreBoard({
   onTogglePause,
   onOpenHelp,
   onRestart,
-  backHref = "/games",
+  backHref = "/games/cards",
 }: ScoreBoardProps) {
   return (
     <div className="w-full rounded-xl border border-[#2A2A2A] bg-[#141414] px-3 py-2.5 space-y-2">

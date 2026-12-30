@@ -345,7 +345,7 @@ export default function HomePage() {
         >
           <span className="flex items-center gap-2">
             <Gamepad2 className="h-4 w-4 text-[#F59E0B]" />
-            <span>{t.home.gamesPill} — Omi (ඕමි)</span>
+            <span>{t.home.gamesPill} — Card &amp; Board</span>
           </span>
           <ArrowRight className="h-4 w-4 text-neutral-400" />
         </Link>

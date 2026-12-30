@@ -78,8 +78,8 @@ export function BoardShell({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <Link
-              href="/games"
-              aria-label="Back to Games"
+              href="/games/board"
+              aria-label="Back to Board Games"
               className="h-7 w-7 rounded-lg border border-[#2A2A2A] bg-black text-white flex items-center justify-center hover:bg-[#1E1E1E] transition-colors shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
