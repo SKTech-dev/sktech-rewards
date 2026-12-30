@@ -15,7 +15,7 @@ function assert(condition: unknown, message: string): asserts condition {
   }
 }
 
-function emptyBoard(size: 8 | 10): (DaamPiece | null)[][] {
+function emptyBoard(size: 8 | 10 | 12): (DaamPiece | null)[][] {
   return Array.from({ length: size }, () =>
     Array.from({ length: size }, () => null)
   );
@@ -29,7 +29,20 @@ function testInitialCounts() {
   const g10 = initDaamGame({ boardSize: 10 });
   const c10 = countDaamPieces(g10.board);
   assert(c10.w === 20 && c10.b === 20, `10x10 expected 20v20, got ${c10.w}v${c10.b}`);
-  console.log("PASS [1/7]: Initial piece counts (12v12 on 8x8, 20v20 on 10x10) verified.");
+
+  const g12 = initDaamGame({ boardSize: 12 });
+  const c12 = countDaamPieces(g12.board);
+  assert(c12.w === 30 && c12.b === 30, `12x12 expected 30v30, got ${c12.w}v${c12.b}`);
+  assert(
+    g12.board[5].every((cell) => cell === null) &&
+      g12.board[6].every((cell) => cell === null),
+    "12x12 middle 2 rows (rows 5 & 6) must be completely empty"
+  );
+  assert(
+    getDaamLegalMoves(g12).length === 11,
+    `12x12 expected 11 opening White legal moves, got ${getDaamLegalMoves(g12).length}`
+  );
+  console.log("PASS [1/8]: Initial counts (8x8: 12v12, 10x10: 20v20, 12x12: 30v30 + empty rows 5 & 6) verified.");
 }
 
 function testMandatoryCaptureEnforcement() {
@@ -146,7 +159,33 @@ function testFlyingKingCapture10x10() {
     captured: { row: 5, col: 4 },
   });
   assert(res.ok && res.state.board[5][4] === null && res.state.board[2][7]?.isKing, "Flying King long-range capture executed cleanly");
-  console.log("PASS [5/7]: 10x10 Flying King long-range diagonal capture verified.");
+  console.log("PASS [5/8]: 10x10 Flying King long-range diagonal capture verified.");
+}
+
+function testFlyingKingCapture12x12() {
+  const board = emptyBoard(12);
+  board[10][1] = { id: "w_k", color: "w", isKing: true };
+  board[6][5] = { id: "b_1", color: "b", isKing: false }; // 4 diagonal squares away!
+  board[0][11] = { id: "b_2", color: "b", isKing: false };
+
+  const state: DaamGameState = {
+    ...initDaamGame({ boardSize: 12, mandatoryCapture: true }),
+    board,
+    turn: "w",
+  };
+  const legal = getDaamLegalMoves(state);
+  // Landing squares beyond (6,5): (5,6), (4,7), (3,8), (2,9), (1,10) -> 5 squares
+  assert(
+    legal.length === 5,
+    `Expected 5 flying-king landing squares on 12x12, got ${legal.length}`
+  );
+  const res = applyDaamMove(state, {
+    from: { row: 10, col: 1 },
+    to: { row: 2, col: 9 },
+    captured: { row: 6, col: 5 },
+  });
+  assert(res.ok && res.state.board[6][5] === null && res.state.board[2][9]?.isKing, "12x12 Flying King capture succeeded");
+  console.log("PASS [6/8]: 12x12 Flying King long-range diagonal capture verified.");
 }
 
 function testWinOnElimination() {
@@ -173,7 +212,7 @@ function testWinOnElimination() {
 
 function testBotLegalityAndSpeed() {
   const levels: Difficulty[] = ["easy", "medium", "hard"];
-  for (const size of [8, 10] as const) {
+  for (const size of [8, 10, 12] as const) {
     for (const level of levels) {
       let state = initDaamGame({ boardSize: size, mandatoryCapture: true });
       // White makes 1 opening move so Black AI responds
@@ -191,7 +230,7 @@ function testBotLegalityAndSpeed() {
       console.log(`   Daam ${size}x${size} [${level}]: ${applied.san} in ${elapsed}ms`);
     }
   }
-  console.log("PASS [7/7]: Bot legality & speed (<1s) verified across 8x8 & 10x10 for easy/medium/hard.");
+  console.log("PASS [8/8]: Bot legality & speed (<1s) verified across 8x8, 10x10 & 12x12 for easy/medium/hard.");
 }
 
 testInitialCounts();
@@ -199,7 +238,8 @@ testMandatoryCaptureEnforcement();
 testMultiJumpChain();
 testKingPromotion();
 testFlyingKingCapture10x10();
+testFlyingKingCapture12x12();
 testWinOnElimination();
 testBotLegalityAndSpeed();
 
-console.log("\nALL 7 DAAM ENGINE VERIFICATION TESTS PASSED!");
+console.log("\nALL 8 DAAM ENGINE VERIFICATION TESTS PASSED!");

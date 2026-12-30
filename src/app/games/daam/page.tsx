@@ -71,10 +71,10 @@ export default function DaamGamePage() {
   const { lang } = useLanguage();
   const isSi = lang === "si";
 
-  const [boardSize, setBoardSize] = useState<DaamBoardSize>(8);
+  const [boardSize, setBoardSize] = useState<DaamBoardSize>(12);
   const [mandatoryCapture, setMandatoryCapture] = useState(true);
   const [state, setState] = useState<DaamGameState>(() =>
-    initDaamGame({ boardSize: 8, mandatoryCapture: true })
+    initDaamGame({ boardSize: 12, mandatoryCapture: true })
   );
   const [mode, setMode] = useState<BoardGameMode>("ai");
   const [difficulty, setDifficulty] = useState<Difficulty>("medium");
@@ -362,25 +362,19 @@ export default function DaamGamePage() {
           {/* Daam Variant & Mandatory Capture Bar */}
           <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
             <div className="inline-flex rounded-lg border border-[#2A2A2A] bg-black p-0.5">
-              {([8, 10] as DaamBoardSize[]).map((sz) => (
+              {([8, 10, 12] as DaamBoardSize[]).map((sz) => (
                 <button
                   key={sz}
                   type="button"
                   onClick={() => handleBoardSizeChange(sz)}
                   className={cn(
-                    "h-6 px-2.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer",
+                    "h-6 px-2 rounded-md text-[11px] font-medium transition-colors cursor-pointer tabular-nums",
                     boardSize === sz
                       ? "bg-white text-black font-semibold"
                       : "text-neutral-400 hover:text-white"
                   )}
                 >
-                  {sz === 8
-                    ? isSi
-                      ? "8×8 සම්මත"
-                      : "8×8 Classic"
-                    : isSi
-                      ? "10×10 දාම්"
-                      : "10×10 Flying King"}
+                  {sz}×{sz}
                 </button>
               ))}
             </div>

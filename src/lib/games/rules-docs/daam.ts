@@ -8,8 +8,8 @@ export const daamRuleDoc: GameRuleDoc = {
     si: "දාම් (Daam / Checkers)",
   },
   tagline: {
-    en: "Play both 8×8 Classic Checkers and 10×10 Sri Lankan Flying-King Daam against 3-level AI or a friend.",
-    si: "8×8 සම්මත සහ 10×10 පියාඹන රජු (Flying King) ශ්‍රී ලාංකික දාම් — AI හෝ මිතුරෙකු සමඟ ක්‍රීඩා කරන්න.",
+    en: "Play 12×12 Sri Lankan Village Daam (30 vs 30), 10×10 International Flying-King, or 8×8 Classic Checkers.",
+    si: "12×12 ශ්‍රී ලාංකික ගැමි දාම් (30 vs 30), 10×10 ජාත්‍යන්තර සහ 8×8 සම්මත දාම් ක්‍රීඩා කරන්න.",
   },
   overview: {
     players: {
@@ -17,8 +17,8 @@ export const daamRuleDoc: GameRuleDoc = {
       si: "ක්‍රීඩකයන් 2 — AI (පහසු / මධ්‍යම / දුෂ්කර) හෝ මිතුරෙකු සමඟ",
     },
     deck: {
-      en: "8×8 (12 pieces each) or 10×10 (20 pieces each) on dark squares",
-      si: "8×8 (කෑලි 12 බැගින්) හෝ 10×10 (කෑලි 20 බැගින්) අඳුරු කොටු මත",
+      en: "12×12 (30 vs 30), 10×10 (20 vs 20), or 8×8 (12 vs 12) on dark squares",
+      si: "12×12 (30 vs 30), 10×10 (20 vs 20) හෝ 8×8 (12 vs 12) අඳුරු කොටු මත",
     },
     goal: {
       en: "Capture all opponent pieces or block them from making any legal move",
@@ -31,24 +31,32 @@ export const daamRuleDoc: GameRuleDoc = {
   },
   cardRankingTable: {
     title: {
-      en: "8×8 Classic vs 10×10 Flying-King Daam",
-      si: "8×8 සම්මත vs 10×10 ශ්‍රී ලාංකික දාම් වෙනස්කම්",
+      en: "8×8 vs 10×10 vs 12×12 Sri Lankan Daam",
+      si: "8×8 · 10×10 · 12×12 ශ්‍රී ලාංකික දාම් වෙනස්කම්",
     },
     showPointsColumn: false,
     rows: [
       {
-        rank: "8×8",
+        rank: "12×12",
+        highlight: true,
         note: {
-          en: "12 pieces/side · Men capture forward · Kings move & capture 1 step diagonally",
-          si: "කෑලි 12 බැගින් · ඉදිරියට පමණක් කපයි · රජු කොටු 1 බැගින් සෑම දිශාවටම යයි",
+          en: "30 vs 30 Sri Lankan Village Daam (5 rows/side, middle 2 rows empty) · Forward/back captures & Flying Kings!",
+          si: "30 vs 30 ශ්‍රී ලාංකික ගැමි දාම් (පේළි 5 බැගින්, මැද පේළි 2 හිස්) · ඉදිරි/පසුපස කැපීම් සහ පියාඹන රජු!",
         },
       },
       {
         rank: "10×10",
         highlight: true,
         note: {
-          en: "20 pieces/side · Men capture forward & backward · Flying Kings slide any diagonal distance!",
-          si: "කෑලි 20 බැගින් · ඉදිරියට හා පසුපසට කපයි · පියාඹන රජු ඕනෑම දුරක් විකර්ණව ගමන් කර කපයි!",
+          en: "20 vs 20 International Daam · Men capture forward & backward · Flying Kings slide any diagonal distance",
+          si: "20 vs 20 ජාත්‍යන්තර දාම් · ඉදිරියට හා පසුපසට කපයි · පියාඹන රජු ඕනෑම දුරක් යයි",
+        },
+      },
+      {
+        rank: "8×8",
+        note: {
+          en: "12 vs 12 Classic Checkers · Men capture forward · Kings move & capture 1 step diagonally",
+          si: "12 vs 12 සම්මත · ඉදිරියට පමණක් කපයි · රජු කොටු 1 බැගින් සෑම දිශාවටම යයි",
         },
       },
     ],

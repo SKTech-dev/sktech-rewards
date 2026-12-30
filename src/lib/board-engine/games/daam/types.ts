@@ -1,6 +1,6 @@
 import type { BoardGameStatus, PlayerColor } from "../../types";
 
-export type DaamBoardSize = 8 | 10;
+export type DaamBoardSize = 8 | 10 | 12;
 
 export interface DaamCoord {
   row: number;

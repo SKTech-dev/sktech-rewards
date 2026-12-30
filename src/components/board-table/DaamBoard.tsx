@@ -125,7 +125,11 @@ export function DaamBoard({
                 aria-label={`Row ${boardSize - r} Col ${c + 1}${piece ? ` ${piece.color === "w" ? "white" : "black"}${piece.isKing ? " king" : ""}` : ""}`}
                 className={cn(
                   "relative flex items-center justify-center transition-colors focus:outline-none",
-                  isPlayableDark ? "bg-[#141414]" : "bg-[#262626]",
+                  isPlayableDark
+                    ? "bg-[#141414]"
+                    : boardSize === 12
+                      ? "bg-[#2F2F2F]"
+                      : "bg-[#262626]",
                   isPlayableDark && !disabled && "cursor-pointer",
                   isLast && isPlayableDark && "bg-[#F59E0B]/15",
                   isSelected && "ring-2 ring-inset ring-[#F59E0B]",
@@ -139,10 +143,14 @@ export function DaamBoard({
                     className={cn(
                       "pointer-events-none rounded-full",
                       isCaptureTarget
-                        ? "h-3.5 w-3.5 border-2 border-[#EF4444] bg-[#F59E0B]/85"
-                        : boardSize === 10
-                          ? "h-2 w-2 bg-[#F59E0B]/85"
-                          : "h-2.5 w-2.5 bg-[#F59E0B]/85"
+                        ? boardSize === 12
+                          ? "h-2.5 w-2.5 border-2 border-[#EF4444] bg-[#F59E0B]/90"
+                          : "h-3.5 w-3.5 border-2 border-[#EF4444] bg-[#F59E0B]/85"
+                        : boardSize === 12
+                          ? "h-1.5 w-1.5 bg-[#F59E0B]/90"
+                          : boardSize === 10
+                            ? "h-2 w-2 bg-[#F59E0B]/85"
+                            : "h-2.5 w-2.5 bg-[#F59E0B]/85"
                     )}
                   />
                 )}

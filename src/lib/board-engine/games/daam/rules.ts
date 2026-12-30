@@ -39,7 +39,7 @@ export function createInitialDaamBoard(
     Array.from({ length: boardSize }, () => null)
   );
 
-  const rowsPerSide = boardSize === 10 ? 4 : 3;
+  const rowsPerSide = (boardSize - 2) / 2;
   let blackIdx = 1;
   let whiteIdx = 1;
 
@@ -66,7 +66,7 @@ export function initDaamGame(options?: {
   boardSize?: DaamBoardSize;
   mandatoryCapture?: boolean;
 }): DaamGameState {
-  const boardSize = options?.boardSize ?? 8;
+  const boardSize = options?.boardSize ?? 12;
   const mandatoryCapture = options?.mandatoryCapture ?? true;
 
   return {
@@ -96,10 +96,10 @@ export function getCapturesForPiece(
   if (!piece) return [];
 
   const moves: DaamMove[] = [];
-  const isInternational = boardSize === 10;
+  const isInternational = boardSize >= 10;
   const forwardDr = piece.color === "w" ? -1 : 1;
 
-  // Flying King (10x10 International / Village Daam)
+  // Flying King (10x10 & 12x12 International / Sri Lankan Village Daam)
   if (piece.isKing && isInternational) {
     for (const [dr, dc] of ALL_DIAGS) {
       let r = from.row + dr;
@@ -171,10 +171,10 @@ export function getQuietMovesForPiece(
   if (!piece) return [];
 
   const moves: DaamMove[] = [];
-  const isInternational = boardSize === 10;
+  const isInternational = boardSize >= 10;
   const forwardDr = piece.color === "w" ? -1 : 1;
 
-  // Flying King quiet slide on 10x10
+  // Flying King quiet slide on 10x10 & 12x12
   if (piece.isKing && isInternational) {
     for (const [dr, dc] of ALL_DIAGS) {
       let r = from.row + dr;

@@ -118,8 +118,8 @@ export default function BoardGamesPage() {
                 </CardTitle>
                 <p className="text-[11px] text-neutral-400">
                   {isSi
-                    ? "8×8 සම්මත · 10×10 පියාඹන රජු · 3-මට්ටම් AI"
-                    : "8×8 Classic · 10×10 Flying King · 3-Level AI"}
+                    ? "12×12 ගැමි දාම් · 10×10 · 8×8 · 3-මට්ටම් AI"
+                    : "12×12 Sri Lankan · 10×10 · 8×8 · 3-Level AI"}
                 </p>
               </div>
             </div>

@@ -12,7 +12,7 @@ export const daamPlugin: BoardGamePlugin<DaamGameState, DaamMove> = {
   id: "daam",
   nameEn: "Daam (Checkers)",
   nameSi: "දාම් (Daam)",
-  initGame: () => initDaamGame({ boardSize: 8, mandatoryCapture: true }),
+  initGame: () => initDaamGame({ boardSize: 12, mandatoryCapture: true }),
   getLegalMoves: (state) => getDaamLegalMoves(state),
   applyMove: applyDaamMove,
   undoMove: undoDaamMove,
