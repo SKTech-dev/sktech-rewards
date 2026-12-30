@@ -1,0 +1,249 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Crown, Gamepad2, Spade, X } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+
+const OPEN_SOURCE_CREDITS = [
+  {
+    name: "Next.js & React",
+    license: "MIT License",
+    role: "App Router framework & UI runtime",
+  },
+  {
+    name: "Framer Motion",
+    license: "MIT License",
+    role: "Spring card animations & 3D flip transitions",
+  },
+  {
+    name: "Tailwind CSS",
+    license: "MIT License",
+    role: "90-8-2 luxury dark styling system",
+  },
+  {
+    name: "Lucide Icons",
+    license: "ISC License",
+    role: "Monochrome vector UI icons",
+  },
+  {
+    name: "SKTech Card Engine & SVG Deck",
+    license: "Original S.K.Tech Implementation",
+    role: "Custom SVG/CSS playing cards, deterministic Mulberry32 PRNG shuffle, Omi rules & Web Audio synth",
+  },
+];
+
+export default function GamesHubPage() {
+  const { lang } = useLanguage();
+  const [licensesOpen, setLicensesOpen] = useState(false);
+
+  const isSi = lang === "si";
+
+  return (
+    <div className="space-y-4">
+      {/* Header */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="space-y-1">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+            {isSi ? "S.K.Tech කාඩ් එන්ජිම" : "SKTech Card Engine"}
+          </p>
+          <h1 className="text-xl font-semibold tracking-tight text-white">
+            {isSi ? "ක්‍රීඩා මධ්‍යස්ථානය" : "Card Games"}
+          </h1>
+          <p className="text-xs text-neutral-400 leading-relaxed">
+            {isSi
+              ? "ශ්‍රී ලංකාවේ ජනප්‍රිය කාඩ් ක්‍රීඩා — සුමට චලන, ස්මාර්ට් AI සහ තරඟ සඳහා සූදානම්."
+              : "Classic Sri Lankan card games built on our deterministic competition-ready card engine."}
+          </p>
+        </div>
+        <div className="h-9 w-9 rounded-xl border border-[#2A2A2A] bg-[#141414] flex items-center justify-center shrink-0">
+          <Gamepad2 className="h-4 w-4 text-[#F59E0B]" />
+        </div>
+      </div>
+
+      {/* Game #1: Omi (Live) */}
+      <Card className="border-[#F59E0B]/40">
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-lg border border-[#F59E0B]/40 bg-black flex items-center justify-center">
+                <Spade className="h-4 w-4 text-[#F59E0B]" />
+              </div>
+              <div>
+                <CardTitle className="text-base">
+                  {isSi ? "ඕමි (Omi)" : "Omi (ඕමි)"}
+                </CardTitle>
+                <p className="text-[11px] text-neutral-400">
+                  {isSi
+                    ? "කාඩ් 32 · කණ්ඩායම් 2 · ටෝකන් 10"
+                    : "32-Card Deck · 2v2 Teams · First to 10 Tokens"}
+                </p>
+              </div>
+            </div>
+            <Badge variant="coin">
+              <Crown className="h-3 w-3" />
+              <span>{isSi ? "සජීවී" : "Live"}</span>
+            </Badge>
+          </div>
+          <CardDescription className="pt-2">
+            {isSi
+              ? "කාඩ් 4න් තුරුම්පු තෝරා, ස්මාර්ට් AI සගයා සමඟ 4–4 සම අමතර ටෝකන් නීතිය ඇතුළුව සම්පූර්ණ ඕමි තරඟයක් ක්‍රීඩා කරන්න."
+              : "Pick trump from your first 4 cards, team up with a smart AI partner, and play full 8-trick rounds with authentic 4–4 tie carry-over rules."}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Link
+            href="/games/omi"
+            className={cn(
+              buttonVariants({ variant: "default", size: "lg" }),
+              "w-full font-semibold"
+            )}
+          >
+            <span>{isSi ? "දැන් ක්‍රීඩා කරන්න" : "Play Now"}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </CardContent>
+      </Card>
+
+      {/* Game #2: 304 (Coming Next) */}
+      <Card>
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <CardTitle className="text-base">
+                {isSi ? "304 (තුන්සිය හතර)" : "304 (Three Hundred & Four)"}
+              </CardTitle>
+              <p className="text-[11px] text-neutral-400">
+                {isSi
+                  ? "ලංසු තැබීම · සැඟවුණු තුරුම්පු · J-9-A-10"
+                  : "Bidding · Closed Trump · Classic 304 Points"}
+              </p>
+            </div>
+            <Badge>{isSi ? "මීළඟට" : "Coming Next"}</Badge>
+          </div>
+          <CardDescription className="pt-1.5">
+            {isSi
+              ? "ලංසු තැබීමේ සහ සැඟවුණු තුරුම්පු අදියරයන් දැනටමත් එන්ජිමට සූදානම් කර ඇත."
+              : "Engine bidding and closed-trump phases are already wired — 304 plugs in next."}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button variant="outline" size="default" className="w-full" disabled>
+            {isSi ? "මීළඟට එයි" : "Coming Next"}
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Game #3: Seetu Atti (Coming Soon) */}
+      <Card>
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <CardTitle className="text-base">
+                {isSi ? "සීට්ටු (Seetu Atti)" : "Seetu Atti (සීට්ටු)"}
+              </CardTitle>
+              <p className="text-[11px] text-neutral-400">
+                {isSi
+                  ? "සම්පූර්ණ කාඩ් 52 · ඉක්මන් වට"
+                  : "52-Card Deck · Fast Community Rounds"}
+              </p>
+            </div>
+            <Badge>{isSi ? "ළඟදීම" : "Coming Soon"}</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Button variant="outline" size="default" className="w-full" disabled>
+            {isSi ? "ළඟදීම" : "Coming Soon"}
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Open Source Licenses & Credits Trigger */}
+      <div className="pt-2 flex justify-center">
+        <button
+          type="button"
+          onClick={() => setLicensesOpen(true)}
+          className="inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
+        >
+          <BookOpen className="h-3.5 w-3.5" />
+          <span>
+            {isSi
+              ? "විවෘත මූලාශ්‍ර බලපත්‍ර සහ ගෞරවයන්"
+              : "Open Source Licenses & Credits"}
+          </span>
+        </button>
+      </div>
+
+      {/* Open Source Licenses & Credits Modal */}
+      {licensesOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Open Source Licenses and Credits"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4"
+        >
+          <div className="w-full max-w-sm rounded-2xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-white">
+                  {isSi
+                    ? "විවෘත මූලාශ්‍ර බලපත්‍ර සහ ගෞරවයන්"
+                    : "Open Source Licenses & Credits"}
+                </h2>
+                <p className="text-xs text-neutral-400 mt-0.5">
+                  {isSi
+                    ? "මෙම කාඩ් එන්ජිම 100% අවසරලත් විවෘත මූලාශ්‍ර සහ S.K.Tech මුල් කේත මත ගොඩනගා ඇත."
+                    : "Built cleanly with permissive open-source packages and original S.K.Tech artwork & audio."}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLicensesOpen(false)}
+                aria-label="Close modal"
+                className="text-neutral-400 hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="divide-y divide-[#2A2A2A] border-y border-[#2A2A2A]">
+              {OPEN_SOURCE_CREDITS.map((item) => (
+                <div key={item.name} className="py-2.5 space-y-0.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-white">
+                      {item.name}
+                    </span>
+                    <span className="text-[10px] font-mono text-[#10B981]">
+                      {item.license}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-neutral-400">{item.role}</p>
+                </div>
+              ))}
+            </div>
+
+            <Button
+              type="button"
+              variant="default"
+              size="sm"
+              className="w-full"
+              onClick={() => setLicensesOpen(false)}
+            >
+              {isSi ? "වසන්න" : "Close"}
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
