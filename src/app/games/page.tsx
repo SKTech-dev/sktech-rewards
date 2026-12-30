@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Crown, Gamepad2, Spade, X } from "lucide-react";
+import { ArrowRight, BookOpen, Crown, Gamepad2, Grid2x2, Spade, X } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -37,9 +37,14 @@ const OPEN_SOURCE_CREDITS = [
     role: "Monochrome vector UI icons",
   },
   {
-    name: "SKTech Card Engine & SVG Deck",
+    name: "chess.js",
+    license: "BSD-2-Clause License",
+    role: "Move generation, legal validation, checkmate & draw rules for Chess",
+  },
+  {
+    name: "SKTech Card & Board Engines",
     license: "Original S.K.Tech Implementation",
-    role: "Custom SVG/CSS playing cards, deterministic Mulberry32 PRNG shuffle, Omi / 304 / Seetu Atti rules & Web Audio synth",
+    role: "Custom SVG/CSS cards & chess pieces, Mulberry32 shuffle, Omi / 304 / Seetu Atti rules, Minimax Alpha-Beta Chess AI & Web Audio synth",
   },
   {
     name: "amarnath3003/CardGame (Concept Inspiration)",
@@ -75,6 +80,11 @@ export default function GamesHubPage() {
           <Gamepad2 className="h-4 w-4 text-[#F59E0B]" />
         </div>
       </div>
+
+      {/* Section 1: Card Games */}
+      <h2 className="text-xs uppercase tracking-[0.16em] text-neutral-400 px-0.5 pt-1">
+        {isSi ? "කාඩ් ක්‍රීඩා" : "Card Games"}
+      </h2>
 
       {/* Game #1: Omi (Live) */}
       <Card className="border-[#F59E0B]/40">
@@ -227,6 +237,65 @@ export default function GamesHubPage() {
           </Link>
           <Link
             href="/games/seetu-atti/rules"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "shrink-0 px-3.5"
+            )}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>{isSi ? "නීති" : "Rules"}</span>
+          </Link>
+        </CardContent>
+      </Card>
+
+      {/* Section 2: Board Games */}
+      <h2 className="text-xs uppercase tracking-[0.16em] text-neutral-400 px-0.5 pt-2">
+        {isSi ? "පුවරු ක්‍රීඩා" : "Board Games"}
+      </h2>
+
+      {/* Board Game #1: Chess (Live) */}
+      <Card className="border-[#F59E0B]/40">
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-lg border border-[#F59E0B]/40 bg-black flex items-center justify-center">
+                <Grid2x2 className="h-4 w-4 text-[#F59E0B]" />
+              </div>
+              <div>
+                <CardTitle className="text-base">
+                  {isSi ? "චෙස් (Chess)" : "Chess (චෙස්)"}
+                </CardTitle>
+                <p className="text-[11px] text-neutral-400">
+                  {isSi
+                    ? "8×8 පුවරුව · 3-මට්ටම් AI · 2P මිතුරෙක් සමඟ"
+                    : "8×8 Strategy · 3-Level AI · 2P Pass & Play"}
+                </p>
+              </div>
+            </div>
+            <Badge variant="coin">
+              <Crown className="h-3 w-3" />
+              <span>{isSi ? "සජීවී" : "Live"}</span>
+            </Badge>
+          </div>
+          <CardDescription className="pt-2">
+            {isSi
+              ? "පහසු, මධ්‍යම හෝ දුෂ්කර AI සමඟ තරඟ කරන්න — නැතහොත් එකම දුරකථනයෙන් මිතුරෙකු සමඟ ක්‍රීඩා කරන්න."
+              : "Challenge our 3-level Minimax Alpha-Beta AI (Easy / Medium / Hard) or play locally with a friend."}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex items-center gap-2">
+          <Link
+            href="/games/chess"
+            className={cn(
+              buttonVariants({ variant: "default", size: "lg" }),
+              "flex-1 font-semibold"
+            )}
+          >
+            <span>{isSi ? "දැන් ක්‍රීඩා කරන්න" : "Play Now"}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/games/chess/rules"
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
               "shrink-0 px-3.5"

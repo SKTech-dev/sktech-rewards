@@ -1,3 +1,4 @@
+import { chessRuleDoc } from "./chess";
 import { omiRuleDoc } from "./omi";
 import { seetuAttiRuleDoc } from "./seetu-atti";
 import { threeOhFourRuleDoc } from "./three-oh-four";
@@ -7,6 +8,7 @@ export const allGameRuleDocs: readonly GameRuleDoc[] = [
   omiRuleDoc,
   threeOhFourRuleDoc,
   seetuAttiRuleDoc,
+  chessRuleDoc,
 ];
 
 const rulesById = new Map<string, GameRuleDoc>(
@@ -18,4 +20,4 @@ export function getGameRuleDoc(gameId: string): GameRuleDoc | null {
 }
 
 export * from "./types";
-export { omiRuleDoc, threeOhFourRuleDoc, seetuAttiRuleDoc };
+export { omiRuleDoc, threeOhFourRuleDoc, seetuAttiRuleDoc, chessRuleDoc };
