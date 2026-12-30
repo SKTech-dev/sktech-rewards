@@ -174,33 +174,43 @@ export default function HomePage() {
 
         {/* How Social Coins + Game Coins Work */}
         <div className="grid grid-cols-2 gap-3">
-          <Card>
-            <CardContent className="p-4 space-y-2">
-              <div className="h-8 w-8 rounded-lg border border-[#2A2A2A] bg-black flex items-center justify-center">
-                <Sparkles className="h-4 w-4 text-[#F59E0B]" />
-              </div>
-              <p className="text-sm font-semibold text-white">
-                {t.home.socialPreviewTitle}
-              </p>
-              <p className="text-[11px] text-neutral-400 leading-relaxed">
-                {t.home.socialPreviewDesc}
-              </p>
-            </CardContent>
-          </Card>
+          <Link href="/tasks" className="block group">
+            <Card className="h-full transition-colors group-hover:border-neutral-600">
+              <CardContent className="p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="h-8 w-8 rounded-lg border border-[#2A2A2A] bg-black flex items-center justify-center">
+                    <Sparkles className="h-4 w-4 text-[#F59E0B]" />
+                  </div>
+                  <ArrowRight className="h-3.5 w-3.5 text-neutral-500 group-hover:text-white transition-colors" />
+                </div>
+                <p className="text-sm font-semibold text-white">
+                  {t.home.socialPreviewTitle}
+                </p>
+                <p className="text-[11px] text-neutral-400 leading-relaxed">
+                  {t.home.socialPreviewDesc}
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
 
-          <Card>
-            <CardContent className="p-4 space-y-2">
-              <div className="h-8 w-8 rounded-lg border border-[#2A2A2A] bg-black flex items-center justify-center">
-                <Gamepad2 className="h-4 w-4 text-white" />
-              </div>
-              <p className="text-sm font-semibold text-white">
-                {t.home.gamePreviewTitle}
-              </p>
-              <p className="text-[11px] text-neutral-400 leading-relaxed">
-                {t.home.gamePreviewDesc}
-              </p>
-            </CardContent>
-          </Card>
+          <Link href="/games" className="block group">
+            <Card className="h-full transition-colors group-hover:border-[#F59E0B]/50">
+              <CardContent className="p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="h-8 w-8 rounded-lg border border-[#2A2A2A] bg-black flex items-center justify-center">
+                    <Gamepad2 className="h-4 w-4 text-[#F59E0B]" />
+                  </div>
+                  <ArrowRight className="h-3.5 w-3.5 text-neutral-500 group-hover:text-white transition-colors" />
+                </div>
+                <p className="text-sm font-semibold text-white">
+                  {t.home.gamePreviewTitle}
+                </p>
+                <p className="text-[11px] text-neutral-400 leading-relaxed">
+                  {t.home.gamePreviewDesc}
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
         </div>
       </div>
     );
@@ -260,7 +270,10 @@ export default function HomePage() {
 
           {/* Compact Stat Pills: Social +XXX & Games +XXX */}
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-lg border border-[#2A2A2A] bg-black px-3 py-2.5 flex items-center justify-between">
+            <Link
+              href="/tasks"
+              className="rounded-lg border border-[#2A2A2A] bg-black px-3 py-2.5 flex items-center justify-between hover:border-neutral-600 transition-colors"
+            >
               <span className="text-xs text-neutral-400 flex items-center gap-1.5">
                 <Users className="h-3.5 w-3.5 text-neutral-400" />
                 <span>{t.home.socialPill}</span>
@@ -268,17 +281,20 @@ export default function HomePage() {
               <span className="text-xs font-semibold text-white tabular-nums">
                 +{socialCoins.toLocaleString()}
               </span>
-            </div>
+            </Link>
 
-            <div className="rounded-lg border border-[#2A2A2A] bg-black px-3 py-2.5 flex items-center justify-between">
+            <Link
+              href="/games"
+              className="rounded-lg border border-[#2A2A2A] bg-black px-3 py-2.5 flex items-center justify-between hover:border-[#F59E0B]/50 transition-colors"
+            >
               <span className="text-xs text-neutral-400 flex items-center gap-1.5">
-                <Gamepad2 className="h-3.5 w-3.5 text-neutral-400" />
+                <Gamepad2 className="h-3.5 w-3.5 text-[#F59E0B]" />
                 <span>{t.home.gamesPill}</span>
               </span>
               <span className="text-xs font-semibold text-white tabular-nums">
                 +{gameCoins.toLocaleString()}
               </span>
-            </div>
+            </Link>
           </div>
 
           {/* Solid White Primary CTA: Invite Friends (+100) */}
@@ -319,21 +335,37 @@ export default function HomePage() {
       </Card>
 
       {/* Quick Links */}
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="space-y-2.5">
         <Link
-          href="/tasks"
-          className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+          href="/games"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "w-full justify-between px-4 border-[#F59E0B]/40 hover:border-[#F59E0B]"
+          )}
         >
-          <span>{t.home.exploreTasks}</span>
-          <ArrowRight className="h-3.5 w-3.5" />
+          <span className="flex items-center gap-2">
+            <Gamepad2 className="h-4 w-4 text-[#F59E0B]" />
+            <span>{t.home.gamesPill} — Omi (ඕමි)</span>
+          </span>
+          <ArrowRight className="h-4 w-4 text-neutral-400" />
         </Link>
-        <Link
-          href="/rewards"
-          className={cn(buttonVariants({ variant: "outline" }), "w-full")}
-        >
-          <span>{t.home.browseRewards}</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+
+        <div className="grid grid-cols-2 gap-2.5">
+          <Link
+            href="/tasks"
+            className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+          >
+            <span>{t.home.exploreTasks}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            href="/rewards"
+            className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+          >
+            <span>{t.home.browseRewards}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
     </div>
   );
