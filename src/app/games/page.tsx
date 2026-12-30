@@ -101,16 +101,26 @@ export default function GamesHubPage() {
               : "Pick trump from your first 4 cards, team up with a smart AI partner, and play full 8-trick rounds with authentic 4–4 tie carry-over rules."}
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex items-center gap-2">
           <Link
             href="/games/omi"
             className={cn(
               buttonVariants({ variant: "default", size: "lg" }),
-              "w-full font-semibold"
+              "flex-1 font-semibold"
             )}
           >
             <span>{isSi ? "දැන් ක්‍රීඩා කරන්න" : "Play Now"}</span>
             <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/games/omi/rules"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "shrink-0 px-3.5"
+            )}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>{isSi ? "නීති" : "Rules"}</span>
           </Link>
         </CardContent>
       </Card>
@@ -145,16 +155,26 @@ export default function GamesHubPage() {
               : "Bid 160–304, hide your closed trump card, and reveal trump strategically to make or break the contract."}
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex items-center gap-2">
           <Link
             href="/games/304"
             className={cn(
               buttonVariants({ variant: "default", size: "lg" }),
-              "w-full font-semibold"
+              "flex-1 font-semibold"
             )}
           >
             <span>{isSi ? "දැන් ක්‍රීඩා කරන්න" : "Play Now"}</span>
             <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/games/304/rules"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "shrink-0 px-3.5"
+            )}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>{isSi ? "නීති" : "Rules"}</span>
           </Link>
         </CardContent>
       </Card>

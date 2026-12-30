@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Crown, Pause, Play, RotateCcw, Trophy } from "lucide-react";
 import { CardTable } from "@/components/card-table/CardTable";
 import { ScoreBoard } from "@/components/card-table/ScoreBoard";
+import { HowToPlaySheet } from "@/components/games/rules/HowToPlaySheet";
 import { useLanguage } from "@/components/language-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { SUITS } from "@/lib/card-engine/deck";
@@ -98,6 +99,7 @@ export default function OmiGamePage() {
   );
   const [hydrated, setHydrated] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
   const [muted, setMuted] = useState<boolean>(false);
   const [displayTrick, setDisplayTrick] = useState<OmiLastTrick | null>(null);
   const [roundBanner, setRoundBanner] = useState<string | null>(null);
@@ -254,7 +256,7 @@ export default function OmiGamePage() {
 
   // Bot turn runner (Seats 1, 2, 3)
   useEffect(() => {
-    if (!hydrated || paused || displayTrick) return;
+    if (!hydrated || paused || rulesOpen || displayTrick) return;
     if (state.phase !== "trump_select" && state.phase !== "playing") return;
     if (state.activeSeat === 0) return;
 
@@ -265,7 +267,7 @@ export default function OmiGamePage() {
     }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [state, displayTrick, applyAndAnimateMove, paused, hydrated]);
+  }, [state, displayTrick, applyAndAnimateMove, paused, rulesOpen, hydrated]);
 
   const legalMoves = useMemo(
     () =>
@@ -531,6 +533,7 @@ export default function OmiGamePage() {
         onToggleMute={handleToggleMute}
         paused={paused}
         onTogglePause={state.phase === "match_end" ? undefined : handleTogglePause}
+        onOpenHelp={() => setRulesOpen(true)}
         onRestart={handleRestart}
       />
 
@@ -558,6 +561,13 @@ export default function OmiGamePage() {
         statusMessage={statusMessage}
         centerOverlay={centerOverlay}
         onPlayCard={handlePlayCard}
+      />
+
+      {/* Mid-Game Rules Sheet (Preserves Match State) */}
+      <HowToPlaySheet
+        gameId="omi"
+        open={rulesOpen}
+        onClose={() => setRulesOpen(false)}
       />
     </div>
   );

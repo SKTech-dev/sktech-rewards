@@ -1,0 +1,19 @@
+import { omiRuleDoc } from "./omi";
+import { threeOhFourRuleDoc } from "./three-oh-four";
+import type { GameRuleDoc } from "./types";
+
+export const allGameRuleDocs: readonly GameRuleDoc[] = [
+  omiRuleDoc,
+  threeOhFourRuleDoc,
+];
+
+const rulesById = new Map<string, GameRuleDoc>(
+  allGameRuleDocs.map((doc) => [doc.id, doc])
+);
+
+export function getGameRuleDoc(gameId: string): GameRuleDoc | null {
+  return rulesById.get(gameId.toLowerCase()) ?? null;
+}
+
+export * from "./types";
+export { omiRuleDoc, threeOhFourRuleDoc };

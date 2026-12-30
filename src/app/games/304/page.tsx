@@ -6,6 +6,7 @@ import { Crown, Eye, Pause, Play, RotateCcw, Trophy } from "lucide-react";
 import { CardTable } from "@/components/card-table/CardTable";
 import { PlayingCard } from "@/components/card-table/PlayingCard";
 import { ScoreBoard } from "@/components/card-table/ScoreBoard";
+import { HowToPlaySheet } from "@/components/games/rules/HowToPlaySheet";
 import { useLanguage } from "@/components/language-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -92,6 +93,7 @@ export default function ThreeOhFourPage() {
   );
   const [hydrated, setHydrated] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
   const [muted, setMuted] = useState(false);
   const [displayTrick, setDisplayTrick] = useState<ThreeOhFourLastTrick | null>(
     null
@@ -267,7 +269,7 @@ export default function ThreeOhFourPage() {
 
   // Bot turn runner (Seats 1, 2, 3)
   useEffect(() => {
-    if (!hydrated || paused || displayTrick) return;
+    if (!hydrated || paused || rulesOpen || displayTrick) return;
     if (
       state.phase !== "bidding" &&
       state.phase !== "closed_trump" &&
@@ -290,7 +292,7 @@ export default function ThreeOhFourPage() {
     }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [state, displayTrick, applyAndAnimateMove, paused, hydrated]);
+  }, [state, displayTrick, applyAndAnimateMove, paused, rulesOpen, hydrated]);
 
   const legalMoves = useMemo(
     () =>
@@ -654,6 +656,7 @@ export default function ThreeOhFourPage() {
         onTogglePause={
           state.phase === "match_end" ? undefined : handleTogglePause
         }
+        onOpenHelp={() => setRulesOpen(true)}
         onRestart={handleRestart}
       />
 
@@ -699,6 +702,13 @@ export default function ThreeOhFourPage() {
         statusMessage={statusMessage}
         centerOverlay={centerOverlay}
         onPlayCard={handleCardTap}
+      />
+
+      {/* Mid-Game Rules Sheet (Preserves Match State) */}
+      <HowToPlaySheet
+        gameId="304"
+        open={rulesOpen}
+        onClose={() => setRulesOpen(false)}
       />
     </div>
   );

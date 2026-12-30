@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import {
+  ArrowLeft,
+  HelpCircle,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ScoreBoardProps {
@@ -18,6 +26,7 @@ interface ScoreBoardProps {
   onToggleMute: () => void;
   paused?: boolean;
   onTogglePause?: () => void;
+  onOpenHelp?: () => void;
   onRestart: () => void;
   backHref?: string;
 }
@@ -36,6 +45,7 @@ export function ScoreBoard({
   onToggleMute,
   paused = false,
   onTogglePause,
+  onOpenHelp,
   onRestart,
   backHref = "/games",
 }: ScoreBoardProps) {
@@ -65,6 +75,16 @@ export function ScoreBoard({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {onOpenHelp && (
+            <button
+              type="button"
+              onClick={onOpenHelp}
+              aria-label="How to play / Rules"
+              className="h-7 w-7 rounded-lg border border-[#2A2A2A] bg-black text-neutral-300 hover:text-[#F59E0B] hover:border-[#F59E0B]/50 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+            </button>
+          )}
           {onTogglePause && (
             <button
               type="button"
