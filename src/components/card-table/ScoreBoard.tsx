@@ -12,13 +12,23 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+export interface SoloPlayerScore {
+  seat: number;
+  name: string;
+  cards: number;
+  safe: boolean;
+  isMe?: boolean;
+}
+
 interface ScoreBoardProps {
   gameTitle: string;
-  team0Label: string;
-  team1Label: string;
-  team0Score: number;
-  team1Score: number;
-  targetScore: number;
+  team0Label?: string;
+  team1Label?: string;
+  team0Score?: number;
+  team1Score?: number;
+  targetScore?: number;
+  soloPlayers?: readonly SoloPlayerScore[];
+  discardedCount?: number;
   roundNumber: number;
   tricksWon?: [number, number];
   carryOverTokens?: number;
@@ -33,11 +43,13 @@ interface ScoreBoardProps {
 
 export function ScoreBoard({
   gameTitle,
-  team0Label,
-  team1Label,
-  team0Score,
-  team1Score,
-  targetScore,
+  team0Label = "You",
+  team1Label = "Opponents",
+  team0Score = 0,
+  team1Score = 0,
+  targetScore = 10,
+  soloPlayers,
+  discardedCount,
   roundNumber,
   tricksWon,
   carryOverTokens = 0,
@@ -70,6 +82,11 @@ export function ScoreBoard({
           {carryOverTokens > 0 && (
             <span className="rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2 py-0.5 text-[10px] font-semibold text-[#F59E0B] tabular-nums shrink-0">
               +{carryOverTokens} Stake
+            </span>
+          )}
+          {discardedCount !== undefined && (
+            <span className="rounded-full border border-[#2A2A2A] bg-black px-2 py-0.5 text-[10px] font-medium text-neutral-400 tabular-nums shrink-0">
+              Out: {discardedCount}
             </span>
           )}
         </div>
@@ -127,56 +144,87 @@ export function ScoreBoard({
         </div>
       </div>
 
-      {/* Team Score Pills */}
-      <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-lg border border-[#2A2A2A] bg-black px-2.5 py-1.5 flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-wider text-neutral-400 truncate">
-              {team0Label}
-            </p>
-            {tricksWon && (
-              <p className="text-[10px] text-neutral-500 tabular-nums">
-                Tricks: {tricksWon[0]}
-              </p>
-            )}
-          </div>
-          <span
-            className={cn(
-              "text-sm font-bold tabular-nums",
-              team0Score > team1Score ? "text-[#F59E0B]" : "text-white"
-            )}
-          >
-            {team0Score}
-            <span className="text-[10px] font-normal text-neutral-500">
-              /{targetScore}
-            </span>
-          </span>
+      {/* Solo 4-Player Status Strip OR Team Score Pills */}
+      {soloPlayers && soloPlayers.length > 0 ? (
+        <div className="grid grid-cols-4 gap-1.5">
+          {soloPlayers.map((p) => (
+            <div
+              key={p.seat}
+              className={cn(
+                "rounded-lg border bg-black px-2 py-1.5 flex flex-col items-center justify-center text-center",
+                p.safe
+                  ? "border-[#10B981]/50"
+                  : p.isMe
+                    ? "border-neutral-600"
+                    : "border-[#2A2A2A]"
+              )}
+            >
+              <span className="text-[10px] text-neutral-400 truncate max-w-full">
+                {p.name}
+              </span>
+              {p.safe ? (
+                <span className="text-[10px] font-semibold text-[#10B981]">
+                  Safe
+                </span>
+              ) : (
+                <span className="text-xs font-bold text-white tabular-nums">
+                  {p.cards}
+                </span>
+              )}
+            </div>
+          ))}
         </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-lg border border-[#2A2A2A] bg-black px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-neutral-400 truncate">
+                {team0Label}
+              </p>
+              {tricksWon && (
+                <p className="text-[10px] text-neutral-500 tabular-nums">
+                  Tricks: {tricksWon[0]}
+                </p>
+              )}
+            </div>
+            <span
+              className={cn(
+                "text-sm font-bold tabular-nums",
+                team0Score > team1Score ? "text-[#F59E0B]" : "text-white"
+              )}
+            >
+              {team0Score}
+              <span className="text-[10px] font-normal text-neutral-500">
+                /{targetScore}
+              </span>
+            </span>
+          </div>
 
-        <div className="rounded-lg border border-[#2A2A2A] bg-black px-2.5 py-1.5 flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-wider text-neutral-400 truncate">
-              {team1Label}
-            </p>
-            {tricksWon && (
-              <p className="text-[10px] text-neutral-500 tabular-nums">
-                Tricks: {tricksWon[1]}
+          <div className="rounded-lg border border-[#2A2A2A] bg-black px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-neutral-400 truncate">
+                {team1Label}
               </p>
-            )}
-          </div>
-          <span
-            className={cn(
-              "text-sm font-bold tabular-nums",
-              team1Score > team0Score ? "text-[#F59E0B]" : "text-white"
-            )}
-          >
-            {team1Score}
-            <span className="text-[10px] font-normal text-neutral-500">
-              /{targetScore}
+              {tricksWon && (
+                <p className="text-[10px] text-neutral-500 tabular-nums">
+                  Tricks: {tricksWon[1]}
+                </p>
+              )}
+            </div>
+            <span
+              className={cn(
+                "text-sm font-bold tabular-nums",
+                team1Score > team0Score ? "text-[#F59E0B]" : "text-white"
+              )}
+            >
+              {team1Score}
+              <span className="text-[10px] font-normal text-neutral-500">
+                /{targetScore}
+              </span>
             </span>
-          </span>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

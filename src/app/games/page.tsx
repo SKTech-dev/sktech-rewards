@@ -39,7 +39,12 @@ const OPEN_SOURCE_CREDITS = [
   {
     name: "SKTech Card Engine & SVG Deck",
     license: "Original S.K.Tech Implementation",
-    role: "Custom SVG/CSS playing cards, deterministic Mulberry32 PRNG shuffle, Omi rules & Web Audio synth",
+    role: "Custom SVG/CSS playing cards, deterministic Mulberry32 PRNG shuffle, Omi / 304 / Seetu Atti rules & Web Audio synth",
+  },
+  {
+    name: "amarnath3003/CardGame (Concept Inspiration)",
+    license: "Apache-2.0 / MIT",
+    role: "Conceptual inspiration for classic Sri Lankan Seetu Atti gameplay flow (implemented from scratch in TypeScript)",
   },
 ];
 
@@ -179,27 +184,57 @@ export default function GamesHubPage() {
         </CardContent>
       </Card>
 
-      {/* Game #3: Seetu Atti (Coming Soon) */}
-      <Card>
+      {/* Game #3: Seetu Atti (Live) */}
+      <Card className="border-[#F59E0B]/40">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between gap-2">
-            <div>
-              <CardTitle className="text-base">
-                {isSi ? "සීට්ටු (Seetu Atti)" : "Seetu Atti (සීට්ටු)"}
-              </CardTitle>
-              <p className="text-[11px] text-neutral-400">
-                {isSi
-                  ? "සම්පූර්ණ කාඩ් 52 · ඉක්මන් වට"
-                  : "52-Card Deck · Fast Community Rounds"}
-              </p>
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-lg border border-[#F59E0B]/40 bg-black flex items-center justify-center">
+                <Gamepad2 className="h-4 w-4 text-[#F59E0B]" />
+              </div>
+              <div>
+                <CardTitle className="text-base">
+                  {isSi ? "සීට්ටු (Seetu Atti)" : "Seetu Atti (සීට්ටු)"}
+                </CardTitle>
+                <p className="text-[11px] text-neutral-400">
+                  {isSi
+                    ? "කාඩ් 52 · තනි ක්‍රීඩකයන් 4 · CUT දඬුවම්"
+                    : "52-Card Deck · 4 Solo Players · CUT Punishment"}
+                </p>
+              </div>
             </div>
-            <Badge>{isSi ? "ළඟදීම" : "Coming Soon"}</Badge>
+            <Badge variant="coin">
+              <Crown className="h-3 w-3" />
+              <span>{isSi ? "සජීවී" : "Live"}</span>
+            </Badge>
           </div>
+          <CardDescription className="pt-2">
+            {isSi
+              ? "♠A සමඟ අරඹා ඔබේ කාඩ් 13 මුලින්ම අවසන් කර Safe වන්න — CUT වීමෙන් වළකින්න!"
+              : "Lead with ♠A, shed all 13 cards to finish Safe, and avoid picking up the center pile on a CUT."}
+          </CardDescription>
         </CardHeader>
-        <CardContent>
-          <Button variant="outline" size="default" className="w-full" disabled>
-            {isSi ? "ළඟදීම" : "Coming Soon"}
-          </Button>
+        <CardContent className="flex items-center gap-2">
+          <Link
+            href="/games/seetu-atti"
+            className={cn(
+              buttonVariants({ variant: "default", size: "lg" }),
+              "flex-1 font-semibold"
+            )}
+          >
+            <span>{isSi ? "දැන් ක්‍රීඩා කරන්න" : "Play Now"}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/games/seetu-atti/rules"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "shrink-0 px-3.5"
+            )}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>{isSi ? "නීති" : "Rules"}</span>
+          </Link>
         </CardContent>
       </Card>
 
