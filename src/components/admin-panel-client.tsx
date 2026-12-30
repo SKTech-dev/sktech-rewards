@@ -9,7 +9,13 @@ import { cn } from "@/lib/utils";
 
 interface AdminTask {
   id: string;
-  platform: "facebook" | "youtube" | "tiktok" | "whatsapp";
+  platform:
+    | "facebook"
+    | "youtube"
+    | "tiktok"
+    | "whatsapp"
+    | "instagram"
+    | "telegram";
   titleEn: string;
   titleSi: string;
   url: string;

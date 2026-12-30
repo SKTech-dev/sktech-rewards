@@ -3,12 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { signIn, useSession } from "next-auth/react";
 import {
+  Camera,
   CheckCircle2,
   ChevronDown,
   Coins,
   ExternalLink,
   MessageCircle,
   Play,
+  Send,
   Share2,
   Sparkles,
   X,
@@ -19,7 +21,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-type TaskPlatform = "facebook" | "youtube" | "tiktok" | "whatsapp";
+type TaskPlatform =
+  | "facebook"
+  | "youtube"
+  | "tiktok"
+  | "whatsapp"
+  | "instagram"
+  | "telegram";
 
 interface TaskItem {
   id: string;
@@ -46,6 +54,10 @@ function PlatformIcon({ platform }: { platform: TaskPlatform }) {
       return <MessageCircle className="h-4 w-4 text-white" strokeWidth={1.75} />;
     case "tiktok":
       return <Sparkles className="h-4 w-4 text-white" strokeWidth={1.75} />;
+    case "instagram":
+      return <Camera className="h-4 w-4 text-white" strokeWidth={1.75} />;
+    case "telegram":
+      return <Send className="h-4 w-4 text-white" strokeWidth={1.75} />;
     case "facebook":
     default:
       return <Share2 className="h-4 w-4 text-white" strokeWidth={1.75} />;
