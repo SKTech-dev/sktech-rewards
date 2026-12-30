@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ScoreBoardProps {
@@ -16,6 +16,8 @@ interface ScoreBoardProps {
   carryOverTokens?: number;
   muted: boolean;
   onToggleMute: () => void;
+  paused?: boolean;
+  onTogglePause?: () => void;
   onRestart: () => void;
   backHref?: string;
 }
@@ -32,6 +34,8 @@ export function ScoreBoard({
   carryOverTokens = 0,
   muted,
   onToggleMute,
+  paused = false,
+  onTogglePause,
   onRestart,
   backHref = "/games",
 }: ScoreBoardProps) {
@@ -61,6 +65,25 @@ export function ScoreBoard({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {onTogglePause && (
+            <button
+              type="button"
+              onClick={onTogglePause}
+              aria-label={paused ? "Resume game" : "Pause game"}
+              className={cn(
+                "h-7 w-7 rounded-lg border bg-black flex items-center justify-center transition-colors cursor-pointer",
+                paused
+                  ? "border-[#F59E0B] text-[#F59E0B]"
+                  : "border-[#2A2A2A] text-neutral-300 hover:text-white"
+              )}
+            >
+              {paused ? (
+                <Play className="h-3.5 w-3.5" />
+              ) : (
+                <Pause className="h-3.5 w-3.5" />
+              )}
+            </button>
+          )}
           <button
             type="button"
             onClick={onToggleMute}

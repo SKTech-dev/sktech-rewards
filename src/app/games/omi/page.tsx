@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Crown, RotateCcw, Trophy } from "lucide-react";
+import { Crown, Pause, Play, RotateCcw, Trophy } from "lucide-react";
 import { CardTable } from "@/components/card-table/CardTable";
 import { ScoreBoard } from "@/components/card-table/ScoreBoard";
 import { useLanguage } from "@/components/language-provider";
@@ -40,8 +40,53 @@ import {
 } from "@/lib/card-engine/types";
 import { cn } from "@/lib/utils";
 
+const SAVED_MATCH_KEY = "sktech-omi-saved-match-v1";
+
 function createMatchSeed(): string {
   return `omi-${Date.now()}-${Math.floor(Math.random() * 100000)}`;
+}
+
+function loadSavedOmiState(): OmiState | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(SAVED_MATCH_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as OmiState;
+    if (
+      parsed &&
+      parsed.gameId === "omi" &&
+      parsed.phase !== "match_end" &&
+      Array.isArray(parsed.hands) &&
+      parsed.hands.length === 4
+    ) {
+      return parsed;
+    }
+  } catch {
+    // Ignore corrupted storage
+  }
+  return null;
+}
+
+function saveOmiState(state: OmiState): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (state.phase === "match_end") {
+      window.localStorage.removeItem(SAVED_MATCH_KEY);
+    } else {
+      window.localStorage.setItem(SAVED_MATCH_KEY, JSON.stringify(state));
+    }
+  } catch {
+    // Ignore storage quota/permission errors
+  }
+}
+
+function clearSavedOmiState(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(SAVED_MATCH_KEY);
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 export default function OmiGamePage() {
@@ -51,6 +96,8 @@ export default function OmiGamePage() {
   const [state, setState] = useState<OmiState>(() =>
     omiPlugin.initMatch("omi-initial-seed")
   );
+  const [hydrated, setHydrated] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState<boolean>(false);
   const [displayTrick, setDisplayTrick] = useState<OmiLastTrick | null>(null);
   const [roundBanner, setRoundBanner] = useState<string | null>(null);
@@ -60,16 +107,28 @@ export default function OmiGamePage() {
 
   const matchCompletedRef = useRef(false);
 
-  // Sync mute preference & initialize fresh random match seed on mount
+  // Sync mute preference & restore saved match (or start fresh match) on mount
   useEffect(() => {
-    const freshSeed = createMatchSeed();
+    const saved = loadSavedOmiState();
     const timer = window.setTimeout(() => {
       setMuted(isSoundMuted());
-      setState(omiPlugin.initMatch(freshSeed));
-      playDeal();
+      if (saved) {
+        setState(saved);
+        setPaused(true);
+      } else {
+        setState(omiPlugin.initMatch(createMatchSeed()));
+        playDeal();
+      }
+      setHydrated(true);
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Auto-persist active match state so player can leave and come back seamlessly
+  useEffect(() => {
+    if (!hydrated) return;
+    saveOmiState(state);
+  }, [state, hydrated]);
 
   /**
    * Clean match completion hook (Phase 2 coin ledger / server verification will plug in here).
@@ -163,16 +222,16 @@ export default function OmiGamePage() {
 
   // Pause briefly after each completed 4-card trick so players see the winner
   useEffect(() => {
-    if (!displayTrick) return;
+    if (!displayTrick || paused) return;
     const timer = window.setTimeout(() => {
       setDisplayTrick(null);
     }, 950);
     return () => window.clearTimeout(timer);
-  }, [displayTrick]);
+  }, [displayTrick, paused]);
 
   // Score round automatically once the last trick pause finishes
   useEffect(() => {
-    if (state.phase !== "round_end" || displayTrick) return;
+    if (paused || state.phase !== "round_end" || displayTrick) return;
 
     const timer = window.setTimeout(() => {
       const { nextState, result } = omiPlugin.scoreRound(state);
@@ -184,7 +243,7 @@ export default function OmiGamePage() {
     }, 450);
 
     return () => window.clearTimeout(timer);
-  }, [state, displayTrick, isSi]);
+  }, [state, displayTrick, isSi, paused]);
 
   // Auto-dismiss round summary banner
   useEffect(() => {
@@ -195,7 +254,7 @@ export default function OmiGamePage() {
 
   // Bot turn runner (Seats 1, 2, 3)
   useEffect(() => {
-    if (displayTrick) return;
+    if (!hydrated || paused || displayTrick) return;
     if (state.phase !== "trump_select" && state.phase !== "playing") return;
     if (state.activeSeat === 0) return;
 
@@ -206,7 +265,7 @@ export default function OmiGamePage() {
     }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [state, displayTrick, applyAndAnimateMove]);
+  }, [state, displayTrick, applyAndAnimateMove, paused, hydrated]);
 
   const legalMoves = useMemo(
     () =>
@@ -225,12 +284,12 @@ export default function OmiGamePage() {
   }, [legalMoves]);
 
   function handleSelectTrump(suit: Suit) {
-    if (state.phase !== "trump_select" || state.activeSeat !== 0) return;
+    if (paused || state.phase !== "trump_select" || state.activeSeat !== 0) return;
     applyAndAnimateMove(state, { type: "select_trump", seat: 0, suit });
   }
 
   function handlePlayCard(card: Card) {
-    if (displayTrick) return;
+    if (paused || displayTrick) return;
     if (state.phase !== "playing" || state.activeSeat !== 0) return;
     if (!legalCardIds.has(card.id)) return;
     applyAndAnimateMove(state, {
@@ -240,8 +299,16 @@ export default function OmiGamePage() {
     });
   }
 
+  function handleTogglePause() {
+    if (state.phase === "match_end") return;
+    hapticTap();
+    setPaused((prev) => !prev);
+  }
+
   function handleRestart() {
     matchCompletedRef.current = false;
+    clearSavedOmiState();
+    setPaused(false);
     setDisplayTrick(null);
     setRoundBanner(null);
     setLastMatchResult(null);
@@ -263,11 +330,14 @@ export default function OmiGamePage() {
   };
 
   const isMyPlayTurn =
-    !displayTrick && state.phase === "playing" && state.activeSeat === 0;
+    !paused && !displayTrick && state.phase === "playing" && state.activeSeat === 0;
   const isMyTrumpTurn =
-    state.phase === "trump_select" && state.activeSeat === 0;
+    !paused && state.phase === "trump_select" && state.activeSeat === 0;
 
   const statusMessage = useMemo(() => {
+    if (paused) {
+      return isSi ? "ක්‍රීඩාව නවතා ඇත (සුරැකුණි)" : "Game Paused (Progress Saved)";
+    }
     if (displayTrick) {
       const winnerName = seatsMeta[displayTrick.winnerSeat].name;
       return isSi
@@ -303,12 +373,50 @@ export default function OmiGamePage() {
     }
     return isSi ? "ඊළඟ වටය සූදානම් වෙමින්..." : "Preparing next round...";
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [displayTrick, state.phase, state.activeSeat, state.winnerTeam, isSi, isMyPlayTurn, isMyTrumpTurn]);
+  }, [paused, displayTrick, state.phase, state.activeSeat, state.winnerTeam, isSi, isMyPlayTurn, isMyTrumpTurn]);
 
-  // Center overlay for Trump selection OR Match End
+  // Center overlay for Pause, Trump selection, OR Match End
   let centerOverlay: React.ReactNode = null;
 
-  if (isMyTrumpTurn) {
+  if (paused && state.phase !== "match_end") {
+    centerOverlay = (
+      <div className="w-full max-w-[270px] rounded-2xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-4 text-center">
+        <div className="mx-auto h-10 w-10 rounded-full border border-[#F59E0B]/40 bg-black flex items-center justify-center">
+          <Pause className="h-4 w-4 text-[#F59E0B]" />
+        </div>
+
+        <div className="space-y-1">
+          <h2 className="text-base font-semibold text-white">
+            {isSi ? "ක්‍රීඩාව නවතා ඇත" : "Game Paused"}
+          </h2>
+          <p className="text-xs text-neutral-400 leading-relaxed">
+            {isSi
+              ? "ඔබේ තරඟය ස්වයංක්‍රීයව සුරැකී ඇත. ඕනෑම වේලාවක නැවත පැමිණ දිගටම ක්‍රීඩා කළ හැක."
+              : "Your match progress is saved automatically. Leave anytime and resume right here."}
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <Button
+            type="button"
+            variant="default"
+            size="default"
+            className="w-full font-semibold"
+            onClick={handleTogglePause}
+          >
+            <Play className="h-4 w-4" />
+            <span>{isSi ? "දිගටම ක්‍රීඩා කරන්න" : "Resume Match"}</span>
+          </Button>
+          <Link
+            href="/games"
+            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "w-full")}
+          >
+            {isSi ? "සුරැකී පිටවන්න" : "Save & Exit"}
+          </Link>
+        </div>
+      </div>
+    );
+  } else if (isMyTrumpTurn) {
     centerOverlay = (
       <div className="w-full max-w-[280px] rounded-2xl border border-[#2A2A2A] bg-[#141414] p-4 space-y-3 text-center">
         <div className="space-y-1">
@@ -421,6 +529,8 @@ export default function OmiGamePage() {
         carryOverTokens={state.carryOverTokens}
         muted={muted}
         onToggleMute={handleToggleMute}
+        paused={paused}
+        onTogglePause={state.phase === "match_end" ? undefined : handleTogglePause}
         onRestart={handleRestart}
       />
 
