@@ -24,6 +24,7 @@ interface CardTableProps {
   trumpSuit: Suit | null;
   trumpLabel?: string;
   bidBadge?: string | null;
+  closedTrumpSlot?: React.ReactNode;
   trickCards: readonly PlayedCard[];
   winningSeat?: Seat | null;
   playerCards: readonly Card[];
@@ -99,6 +100,7 @@ export function CardTable({
   trumpSuit,
   trumpLabel,
   bidBadge,
+  closedTrumpSlot,
   trickCards,
   winningSeat,
   playerCards,
@@ -150,7 +152,9 @@ export function CardTable({
             isActive={activeSeat === 2}
           />
 
-          <div className="min-w-[72px]" />
+          <div className="min-w-[72px] flex justify-end">
+            {closedTrumpSlot}
+          </div>
         </div>
 
         {/* Middle Row: Left Opponent, Center Trick Pile, Right Opponent */}

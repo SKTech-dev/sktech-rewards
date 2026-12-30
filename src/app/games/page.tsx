@@ -115,32 +115,47 @@ export default function GamesHubPage() {
         </CardContent>
       </Card>
 
-      {/* Game #2: 304 (Coming Next) */}
-      <Card>
+      {/* Game #2: 304 (Live) */}
+      <Card className="border-[#F59E0B]/40">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between gap-2">
-            <div>
-              <CardTitle className="text-base">
-                {isSi ? "304 (තුන්සිය හතර)" : "304 (Three Hundred & Four)"}
-              </CardTitle>
-              <p className="text-[11px] text-neutral-400">
-                {isSi
-                  ? "ලංසු තැබීම · සැඟවුණු තුරුම්පු · J-9-A-10"
-                  : "Bidding · Closed Trump · Classic 304 Points"}
-              </p>
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-lg border border-[#F59E0B]/40 bg-black flex items-center justify-center">
+                <Crown className="h-4 w-4 text-[#F59E0B]" />
+              </div>
+              <div>
+                <CardTitle className="text-base">
+                  {isSi ? "304 (තුන්සිය හතර)" : "304 (Three Hundred & Four)"}
+                </CardTitle>
+                <p className="text-[11px] text-neutral-400">
+                  {isSi
+                    ? "ලංසු තැබීම · සැඟවුණු තුරුම්පු · J-9-A-10"
+                    : "Bidding · Closed Trump · J-9-A-10 (304 Pts)"}
+                </p>
+              </div>
             </div>
-            <Badge>{isSi ? "මීළඟට" : "Coming Next"}</Badge>
+            <Badge variant="coin">
+              <Crown className="h-3 w-3" />
+              <span>{isSi ? "සජීවී" : "Live"}</span>
+            </Badge>
           </div>
-          <CardDescription className="pt-1.5">
+          <CardDescription className="pt-2">
             {isSi
-              ? "ලංසු තැබීමේ සහ සැඟවුණු තුරුම්පු අදියරයන් දැනටමත් එන්ජිමට සූදානම් කර ඇත."
-              : "Engine bidding and closed-trump phases are already wired — 304 plugs in next."}
+              ? "160–304 අතර ලංසු තබා සැඟවුණු තුරුම්පු කාඩ්පත තෝරන්න — අවශ්‍ය මොහොතේ තුරුම්පු විවෘත කර ජයගන්න."
+              : "Bid 160–304, hide your closed trump card, and reveal trump strategically to make or break the contract."}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Button variant="outline" size="default" className="w-full" disabled>
-            {isSi ? "මීළඟට එයි" : "Coming Next"}
-          </Button>
+          <Link
+            href="/games/304"
+            className={cn(
+              buttonVariants({ variant: "default", size: "lg" }),
+              "w-full font-semibold"
+            )}
+          >
+            <span>{isSi ? "දැන් ක්‍රීඩා කරන්න" : "Play Now"}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </CardContent>
       </Card>
 
