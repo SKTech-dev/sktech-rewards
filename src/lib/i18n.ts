@@ -85,6 +85,8 @@ export const translations = {
         youtube: "YouTube",
         tiktok: "TikTok",
         whatsapp: "WhatsApp Channel",
+        instagram: "Instagram",
+        telegram: "Telegram",
       },
     },
     rewards: {
@@ -203,6 +205,8 @@ export const translations = {
         youtube: "YouTube",
         tiktok: "TikTok",
         whatsapp: "WhatsApp නාලිකාව",
+        instagram: "Instagram",
+        telegram: "Telegram",
       },
     },
     rewards: {

@@ -19,6 +19,8 @@ export const taskPlatformEnum = pgEnum("task_platform", [
   "youtube",
   "tiktok",
   "whatsapp",
+  "instagram",
+  "telegram",
 ]);
 
 export const transactionSourceEnum = pgEnum("transaction_source", [
