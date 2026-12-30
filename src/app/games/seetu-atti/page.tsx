@@ -361,11 +361,11 @@ export default function SeetuAttiPage() {
     isSi,
   ]);
 
-  let centerOverlay: React.ReactNode = null;
+  let modalOverlay: React.ReactNode = null;
 
   if (paused && state.phase !== "match_end") {
-    centerOverlay = (
-      <div className="w-full max-w-[270px] rounded-2xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-4 text-center">
+    modalOverlay = (
+      <div className="w-full max-w-[300px] rounded-2xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-4 text-center">
         <div className="mx-auto h-10 w-10 rounded-full border border-[#F59E0B]/40 bg-black flex items-center justify-center">
           <Pause className="h-4 w-4 text-[#F59E0B]" />
         </div>
@@ -407,8 +407,8 @@ export default function SeetuAttiPage() {
     const loserName =
       state.loserSeat !== null ? seatNames[state.loserSeat] : "—";
 
-    centerOverlay = (
-      <div className="w-full max-w-[290px] rounded-2xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-4 text-center">
+    modalOverlay = (
+      <div className="w-full max-w-[320px] rounded-2xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-4 text-center">
         <div className="mx-auto h-11 w-11 rounded-full border border-[#F59E0B]/40 bg-black flex items-center justify-center">
           {weAreSafe ? (
             <Crown className="h-5 w-5 text-[#F59E0B]" />
@@ -553,7 +553,7 @@ export default function SeetuAttiPage() {
         legalCardIds={legalCardIds}
         isMyTurn={isMyPlayTurn}
         statusMessage={statusMessage}
-        centerOverlay={centerOverlay}
+        modalOverlay={modalOverlay}
         onPlayCard={handlePlayCard}
       />
 

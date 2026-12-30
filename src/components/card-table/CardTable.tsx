@@ -31,7 +31,10 @@ interface CardTableProps {
   legalCardIds: ReadonlySet<string>;
   isMyTurn: boolean;
   statusMessage?: string;
+  /** In-table overlay (e.g. Trump Select / Bidding) that keeps PlayerHand visible below */
   centerOverlay?: React.ReactNode;
+  /** Fullscreen viewport modal (e.g. Pause / Match Over) so tall summaries never clip */
+  modalOverlay?: React.ReactNode;
   onPlayCard: (card: Card) => void;
 }
 
@@ -108,6 +111,7 @@ export function CardTable({
   isMyTurn,
   statusMessage,
   centerOverlay,
+  modalOverlay,
   onPlayCard,
 }: CardTableProps) {
   const isRedTrump = trumpSuit === "hearts" || trumpSuit === "diamonds";
@@ -238,14 +242,14 @@ export function CardTable({
           </div>
         </div>
 
-        {/* Optional Center Modal Overlay (Trump Selector, Round End, Match End) */}
+        {/* Optional In-Table Overlay (Trump Selector, Bidding — keeps PlayerHand visible) */}
         <AnimatePresence>
           {centerOverlay && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 z-20 bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4"
+              className="absolute inset-0 z-20 bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-3 overflow-y-auto"
             >
               {centerOverlay}
             </motion.div>
@@ -261,6 +265,20 @@ export function CardTable({
         trumpSuit={trumpSuit}
         onPlayCard={onPlayCard}
       />
+
+      {/* Optional Full-Viewport Modal Overlay (Pause / Match Over — never clipped) */}
+      <AnimatePresence>
+        {modalOverlay && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          >
+            {modalOverlay}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
